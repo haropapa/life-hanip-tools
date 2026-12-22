@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f1f3d">
+<title>생활한입 생활 계산기 모음 | 생활한입</title>
+<meta name="description" content="연봉 실수령액, 겨울 난방비, 부모급여, 주휴수당, 아기 개월수까지. 생활한입이 만든 무료 생활 계산기를 한곳에 모았어요.">
+<style>
+  :root{
+    --navy:#0f1f3d; --navy2:#1b3560; --emerald:#0ea371; --emerald-d:#0b8a5f;
+    --mint:#e7faf2; --mint-line:#bdeedb; --amber:#d98a12; --amber-bg:#fff4dd; --amber-line:#f3d9a4;
+    --ink:#12213c; --muted:#6b7890; --line:#e7ebf2; --bg:#eef3fa; --card:#ffffff;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html,body{margin:0; padding:0;}
+  body{
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+    color:var(--ink); line-height:1.5; letter-spacing:-0.01em;
+    background:linear-gradient(180deg,#e8f0fb 0%, #f3f6fb 340px, #f5f7fb 100%) fixed;
+    min-height:100vh;
+    font-variant-numeric: tabular-nums;
+  }
+  a{color:inherit;}
+  .wrap{max-width:500px; margin:0 auto; padding:22px 16px 56px;}
+
+  /* ---------- header ---------- */
+  header{padding:4px 4px 2px;}
+  .brand{display:inline-flex; align-items:center; gap:7px; font-size:12.5px; font-weight:700; color:var(--navy2); letter-spacing:0;}
+  .brand-dot{display:inline-flex; align-items:center; justify-content:center; width:20px; height:20px; border-radius:7px; background:var(--emerald); color:#fff; font-size:11px; font-weight:800;}
+  h1{font-size:28px; line-height:1.22; font-weight:800; margin:12px 0 8px; color:var(--navy); letter-spacing:-0.03em;}
+  h1 em{font-style:normal; color:var(--emerald-d);}
+  .sub{font-size:14px; color:var(--muted); margin:0 0 12px; max-width:420px;}
+
+  /* ---------- open calculator card ---------- */
+  .open-card{display:block; text-decoration:none; color:#fff; margin-top:16px; border-radius:24px; padding:20px 18px 18px; position:relative; overflow:hidden;
+    background:linear-gradient(155deg,#0e1d3a 0%, #16325e 58%, #0c6f57 145%);
+    box-shadow:0 14px 34px rgba(15,31,61,.24); transition:transform .1s ease;}
+  .open-card::after{content:""; position:absolute; right:-60px; top:-60px; width:190px; height:190px; border-radius:50%; background:radial-gradient(circle, rgba(16,185,129,.35), rgba(16,185,129,0) 70%); pointer-events:none;}
+  .open-card:active{transform:scale(.99);}
+  .open-card:focus-visible{outline:3px solid #2fd39a; outline-offset:3px;}
+  .open-top{display:flex; align-items:center; justify-content:space-between; gap:8px; position:relative; z-index:1;}
+  .open-top .no{font-size:12.5px; font-weight:700; color:#8fe9c9; letter-spacing:.02em;}
+  .badge-open{display:inline-flex; align-items:center; gap:6px; font-size:11.5px; font-weight:800; color:#0b3d2e; background:#7ff0c8; padding:5px 10px; border-radius:999px; line-height:1.2;}
+  .badge-open i{width:6px; height:6px; border-radius:50%; background:#0e8a5f; display:inline-block;}
+  .open-title{font-size:25px; font-weight:800; letter-spacing:-0.03em; line-height:1.25; margin:12px 0 8px; word-break:keep-all; position:relative; z-index:1;}
+  .open-desc{font-size:13.5px; color:#c9d7ec; line-height:1.55; margin:0; max-width:360px; position:relative; z-index:1;}
+  .open-cta{display:inline-flex; align-items:center; gap:8px; margin-top:16px; font-size:14px; font-weight:800; color:#fff; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.18); border-radius:14px; padding:11px 12px 11px 14px; position:relative; z-index:1;}
+  .open-cta .arrow{display:inline-flex; width:22px; height:22px; align-items:center; justify-content:center; background:#2fd39a; color:#0b2a20; border-radius:50%; font-size:13px; font-weight:800; line-height:1;}
+
+  /* ---------- coming soon ---------- */
+  .sec-head{display:flex; align-items:baseline; justify-content:space-between; gap:8px; margin:24px 4px 0;}
+  .sec-head h2{font-size:15.5px; font-weight:800; color:var(--navy); margin:0; letter-spacing:-0.02em;}
+  .sec-head span{font-size:12px; font-weight:600; color:var(--muted);}
+  .soon-grid{display:grid; grid-template-columns:1fr 1fr; gap:9px; margin-top:10px;}
+  .soon{border:1px dashed #cbd5e6; border-radius:16px; padding:12px 12px 12px; background:#fafbfe; cursor:default; user-select:none;}
+  .soon.wide{grid-column:1 / -1;}
+  .soon-tag{display:inline-block; font-size:10px; font-weight:700; color:var(--muted); background:#eef2f8; border-radius:5px; padding:2px 6px;}
+  .soon .t{font-size:13.5px; font-weight:800; color:var(--navy2); letter-spacing:-0.02em; margin-top:7px; line-height:1.3;}
+  .soon .s{font-size:11px; color:var(--muted); margin-top:3px; line-height:1.4;}
+
+  /* ---------- cards ---------- */
+  .card{background:var(--card); border-radius:20px; padding:18px 18px 16px; margin-top:14px; box-shadow:0 6px 22px rgba(15,31,61,.06); border:1px solid rgba(15,31,61,.04);}
+
+  /* ---------- blog ---------- */
+  .blog{display:flex; align-items:center; justify-content:space-between; gap:12px; text-decoration:none;}
+  .blog:focus-visible{outline:3px solid var(--emerald); outline-offset:2px;}
+  .blog .bt{font-size:15.5px; font-weight:800; color:var(--navy); letter-spacing:-0.02em;}
+  .blog .bs{font-size:12px; color:var(--muted); margin-top:2px;}
+  .blog .go{flex:none; font-size:12.5px; font-weight:800; color:#fff; background:var(--navy); border-radius:12px; padding:9px 12px; white-space:nowrap;}
+
+  /* ---------- notes ---------- */
+  .disclaimer{font-size:12px; color:#5a6880; background:#f4f7fb; border:1px solid #e3e9f2; border-radius:12px; padding:10px 12px; margin:12px 0 0; line-height:1.55;}
+  footer{margin-top:18px; text-align:center; font-size:11px; color:#95a2b8; line-height:1.6;}
+
+  @media (max-width:360px){
+    .wrap{padding:16px 12px 44px;}
+    h1{font-size:25px;}
+    .open-title{font-size:22px;}
+    .soon .t{font-size:12.5px;}
+  }
+  @media (min-width:700px){
+    .wrap{padding-top:34px;}
+    .open-card{padding:24px 24px 22px;}
+    .card{padding:22px 22px 20px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="brand"><span class="brand-dot">한</span> 생활한입 · 생활 계산기 모음</div>
+    <h1>매일 쓰는<br><em>생활 계산기</em></h1>
+    <p class="sub">연봉 실수령액부터 난방비, 육아 지원금까지. 설치 없이 브라우저에서 바로 계산하는 생활한입 무료 계산기예요.</p>
+  </header>
+
+  <main>
+    <a class="open-card" href="./salary-2027.html" aria-label="2027 연봉 실수령액 계산기 바로 가기">
+      <div class="open-top">
+        <span class="no">생활 계산기 1호</span>
+        <span class="badge-open"><i></i>오픈</span>
+      </div>
+      <div class="open-title">2027 연봉 실수령액 계산기</div>
+      <p class="open-desc">연봉이나 월급을 넣으면 2027년 4대보험료와 간이세액을 반영한 월 예상 실수령액을 바로 계산해 드려요.</p>
+      <div class="open-cta">바로 계산하기 <span class="arrow" aria-hidden="true">→</span></div>
+    </a>
+
+    <div class="sec-head">
+      <h2>준비 중인 계산기</h2>
+      <span>곧 열려요</span>
+    </div>
+    <div class="soon-grid" aria-label="준비 중인 계산기 목록 (아직 사용할 수 없음)">
+      <div class="soon" aria-disabled="true">
+        <span class="soon-tag">준비 중</span>
+        <div class="t">겨울 난방비·전기요금</div>
+        <div class="s">면적·요금제별 한 달 예상 요금</div>
+      </div>
+      <div class="soon" aria-disabled="true">
+        <span class="soon-tag">준비 중</span>
+        <div class="t">부모급여·아동수당</div>
+        <div class="s">월령별로 받는 금액 한눈에</div>
+      </div>
+      <div class="soon" aria-disabled="true">
+        <span class="soon-tag">준비 중</span>
+        <div class="t">주휴수당·퇴직금</div>
+        <div class="s">알바·정규직 근로 계산 확인</div>
+      </div>
+      <div class="soon" aria-disabled="true">
+        <span class="soon-tag">준비 중</span>
+        <div class="t">아기 개월수·디데이</div>
+        <div class="s">개월수와 100일·돌 디데이</div>
+      </div>
+      <div class="soon wide" aria-disabled="true">
+        <span class="soon-tag">준비 중</span>
+        <div class="t">예·적금·대출 이자</div>
+        <div class="s">세후 이자와 월 상환액</div>
+      </div>
+    </div>
+  </main>
+
+  <a class="card blog" href="https://m.blog.naver.com/life_hanip" target="_blank" rel="noopener noreferrer">
+    <div>
+      <div class="bt">생활한입 블로그</div>
+      <div class="bs">생활 속 돈 아끼는 정보를 글로 만나보세요</div>
+    </div>
+    <span class="go">방문하기</span>
+  </a>
+
+  <p class="disclaimer">이 계산기들은 참고용으로 제공되며, 실제 금액·세율·지원 기준은 개인 상황과 정부 정책에 따라 달라질 수 있습니다.</p>
+
+  <footer>생활한입 · 생활 계산기 모음<br>© 2026 생활한입</footer>
+
+</div>
+</body>
+</html>
