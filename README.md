@@ -5,12 +5,14 @@
 - 블로그: <https://m.blog.naver.com/life_hanip>
 - 라이브(홈): <https://haropapa.github.io/life-hanip-tools/>
 - 라이브(1호 계산기): <https://haropapa.github.io/life-hanip-tools/salary-2027.html>
+- 라이브(2호 계산기): <https://haropapa.github.io/life-hanip-tools/lotto.html>
 
 ## 계산기 목록
 
 | 번호 | 계산기 | 상태 | 경로 |
 | --- | --- | --- | --- |
 | 1호 | 2027 연봉 실수령액 계산기 | 오픈 | [`salary-2027.html`](./salary-2027.html) |
+| 2호 | 로또 6/45 번호 생성기 | 오픈 | [`lotto.html`](./lotto.html) |
 | 준비 중 | 겨울 난방비·전기요금 | 준비 중 | - |
 | 준비 중 | 부모급여·아동수당 | 준비 중 | - |
 | 준비 중 | 주휴수당·퇴직금 | 준비 중 | - |
@@ -21,6 +23,7 @@
 
 - `index.html` — 생활한입 생활 계산기 모음 허브 (외부 CDN 의존성 없음)
 - `salary-2027.html` — 2027 연봉 실수령액 계산기 (단일 HTML)
+- `lotto.html` — 로또 6/45 번호 생성기 (단일 HTML)
 
 ## 배포
 
