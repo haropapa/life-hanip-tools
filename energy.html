@@ -110,6 +110,7 @@
   .hero .eyebrow small{display:inline-block; font-weight:600; color:#b9cbe6; margin-left:4px; font-size:11.5px;}
   .hero .big{font-size:38px; font-weight:800; letter-spacing:-0.035em; line-height:1.15; margin:4px 0 2px; word-break:keep-all;}
   .hero .big .won{font-size:20px; font-weight:700; margin-left:2px; color:#cfe9ff;}
+  .hero .big .approx{font-size:16px; font-weight:700; margin-right:5px; color:#cfe9ff; letter-spacing:0; vertical-align:4px;}
   .hero .annual{font-size:12.5px; color:#b9cbe6; font-weight:600; line-height:1.5;}
   .hero .annual b{color:#fff; font-weight:800;}
   .stats{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:16px;}
@@ -396,11 +397,11 @@
         </summary>
         <div class="opt-body">
           <div class="row">
-            <div class="lab">평균열량<small>서울도시가스 평균열량조회 2026-12-23 · 고지서에 찍힌 값을 넣으면 더 정확해요</small></div>
+            <div class="lab">평균열량<small>예시값 · 서울도시가스 평균열량조회 2026-12-23 조회 · 달마다 달라요 — 고지서에 찍힌 값 입력 권장</small></div>
             <div class="mini-box"><input id="gas-heat" type="text" inputmode="decimal" autocomplete="off" value="42.642" aria-label="평균열량(MJ/㎥)"><span class="unit">MJ/㎥</span></div>
           </div>
           <div class="row">
-            <div class="lab">온압보정계수<small>서울 0.9940 · 경기도 0.9936 (2026-06-01~) · 고지서 값 우선</small></div>
+            <div class="lab">온압보정계수<small>서울 0.9940 · 경기도 0.9936 (2026-06-01~, 서울도시가스 공식 엑셀) — 고지서 보정계수 입력 권장</small></div>
             <div class="mini-box"><input id="gas-adj" type="text" inputmode="decimal" autocomplete="off" value="0.9940" aria-label="온압보정계수"></div>
           </div>
           <div class="row">
@@ -415,13 +416,13 @@
       </details>
 
       <div class="callout info">
-        <b>지역별로 단가가 달라요.</b> 기본은 <b>서울 주택용</b> 기준이고, 경기를 고르면 경기도 주택용 단가로 바뀌어요. 도시가스 요금단가는 <b>지역·공급사·용도·계절</b>에 따라 달라서, 다른 지역이나 공급사는 고지서나 요금표의 단가를 위 ‘고지서 값으로 정밀 조정’에 직접 넣으면 그대로 계산돼요. 지역난방(열요금)·등유·LPG·심야전기는 이 계산기 범위 밖이에요.
+        <b>지역별로 단가가 달라요.</b> 기본은 <b>서울 주택용</b> 기준이고, 경기를 고르면 경기도 주택용 단가로 바뀌어요. 도시가스 요금단가는 <b>지역·공급사·용도·계절</b>에 따라 달라서, 다른 지역이나 공급사는 고지서나 요금표의 단가를 위 ‘고지서 값으로 정밀 조정’에 직접 넣으면 그대로 계산돼요. 지역난방(열요금)·등유·LPG·심야전기는 이 계산기 범위 밖이에요. 평균열량 42.642와 보정계수 0.9940·0.9936은 기본 예시값이라, 고지서에 찍힌 평균열량·온압보정계수를 ‘고지서 값으로 정밀 조정’에 넣는 걸 권장해요. 공표 산식에 끝수 처리 규정이 없어 도시가스 금액은 원 단위 반올림 기준의 ‘약’ 금액이에요(±수 원 차이 가능).
       </div>
     </section>
 
     <section class="hero" aria-label="예상 도시가스 요금 결과">
       <div class="eyebrow" id="gas-hero-eyebrow">이번 달 예상 도시가스 요금 <small>서울 주택용 · 2026-12-01 단가</small></div>
-      <div class="big" id="gas-total">85,400<span class="won">원</span></div>
+      <div class="big" id="gas-total"><span class="approx">약</span>85,400<span class="won">원</span></div>
       <div class="annual">사용열량 <b id="gas-mj">3,390.9MJ</b> · 1㎥당 약 <b id="gas-per-m3">1,068원</b></div>
 
       <div class="stats">
@@ -471,13 +472,13 @@
             <td class="amt" id="gas-r-vat">7,764원</td>
           </tr>
           <tr class="total">
-            <td>청구금액 (예상)</td>
-            <td class="amt" id="gas-r-total">85,400원</td>
+            <td>청구금액 (약, 예상)</td>
+            <td class="amt" id="gas-r-total">약 85,400원</td>
           </tr>
         </tbody>
       </table>
       <p class="note-row" id="gas-warn"></p>
-      <p class="note-row">서울도시가스 공식 산식 <b>{(사용량 × 보정계수) × 평균열량 × 요금단가 + 기본료 + 교체비} + 부가세(10%)</b>에서 교체비·미납금·할인을 뺀 값이에요. 평균열량은 달마다 달라서 고지서에 찍힌 값을 넣는 게 가장 정확해요.</p>
+      <p class="note-row">서울도시가스 공식 산식 <b>{(사용량 × 보정계수) × 평균열량 × 요금단가 + 기본료 + 교체비} + 부가세(10%)</b>에서 교체비·미납금·할인을 뺀 값이에요. 평균열량(기본값 42.642는 예시값)은 달마다 달라지고, 온압보정계수도 고지서에 찍힌 값이 우선이라 <b>고지서의 평균열량·보정계수를 넣는 걸 권장해요.</b> 공표 산식에 가스요금 끝수 처리 방식이 명시돼 있지 않아 원 단위 반올림으로 계산했고, 실제 고지서와 <b>±수 원 차이가 날 수 있어요.</b></p>
     </section>
   </section>
 
@@ -526,8 +527,9 @@
     <ul class="note-list">
       <li><b>서울 주택용 요금단가 22.5268원/MJ</b> (2026-12-01 시행, 취사·난방 동일, 부가세 별도) · <b>기본요금 월 1,250원</b> — 서울도시가스 서울 지역</li>
       <li><b>경기 주택용 요금단가 22.6226원/MJ</b> (2026-12-01 시행, 취사·난방 동일) · <b>기본요금 월 1,250원</b> — 경기도(삼천리·서울도시가스 경기 등, 공급사·권역별로 다를 수 있음)</li>
-      <li><b>평균열량 42.642MJ/㎥</b> — 서울도시가스 평균열량조회 2026-12-23 조회값(달마다·지역별로 달라짐, 고지서 값 우선)</li>
-      <li><b>온압보정계수 서울 0.9940 · 경기도 0.9936</b> — 2026-06-01부터 적용(서울도시가스 온압보정계수 자료). 경기도는 공급권역에 따라 조금씩 달라 고지서 값 우선</li>
+      <li><b>평균열량 42.642MJ/㎥</b> — 예시값(서울도시가스 평균열량조회 2026-12-23 조회). 달마다·지역별로 달라지므로 <b>고지서에 찍힌 평균열량 입력 권장</b></li>
+      <li><b>온압보정계수 서울 0.9940 · 경기도 0.9936</b> — 서울도시가스 가스요금안내 첨부 공식 엑셀 <b>온압보정계수.xlsx</b>(2026-12-24 내려받아 확인 · 사용압력 250mmAq 이하 대상, 고지서 자동 적용)의 2026-06-01 적용값. <b>고지서 보정계수 입력 권장</b>, 경기도는 공급권역에 따라 다를 수 있음</li>
+      <li><b>끝수 처리</b> — 공표 산식에 원 미만 반올림·절사 규정이 없어 사용요금·부가세를 원 단위 반올림으로 계산(실제 고지서와 <b>±수 원 차이 가능</b>)</li>
       <li>공식 산식 <b>{(사용량 × 보정계수) × 평균열량 × 요금단가 + 기본료 + 교체비} + 부가세(10%)</b></li>
     </ul>
 
@@ -540,11 +542,11 @@
       <li><a href="https://www.easylaw.go.kr/CSA/template/hwp/csm/1008/2-1-1-16/parsed/content.view.html?v=20261208" target="_blank" rel="noopener noreferrer">찾기 쉬운 생활법령정보 — 주택용전력 전기요금 계산 (전력산업기반기금 2.7% 등)</a><span>easylaw.go.kr</span></li>
       <li><a href="https://www.seoulgas.co.kr/common/print/gasPaymentPrint?gaspaySeq=0000000231" target="_blank" rel="noopener noreferrer">서울도시가스 가스요금표 (서울, 2026-12-01 시행 · 주택용 22.5268원/MJ, 기본 1,250원)</a><span>seoulgas.co.kr</span></li>
       <li><a href="https://www.seoulgas.co.kr/common/print/gasPaymentPrint?gaspaySeq=0000000232" target="_blank" rel="noopener noreferrer">서울도시가스 가스요금표 (경기, 2026-12-01 시행 · 주택용 22.6226원/MJ, 기본 1,250원)</a><span>seoulgas.co.kr</span></li>
-      <li><a href="https://www.seoulgas.co.kr/front/customer/infoGasPay" target="_blank" rel="noopener noreferrer">서울도시가스 가스요금안내 — 요금산정방법 · 온압보정계수</a><span>seoulgas.co.kr/front/customer/infoGasPay</span></li>
+      <li><a href="https://www.seoulgas.co.kr/front/customer/infoGasPay" target="_blank" rel="noopener noreferrer">서울도시가스 가스요금안내 — 요금산정방법 · 온압보정계수(온압보정계수.xlsx 첨부)</a><span>seoulgas.co.kr/front/customer/infoGasPay</span></li>
       <li><a href="https://www.seoulgas.co.kr/front/payment/selectHeat" target="_blank" rel="noopener noreferrer">서울도시가스 평균열량조회</a><span>seoulgas.co.kr/front/payment/selectHeat</span></li>
     </ul>
 
-    <p class="disclaimer"><b>실제 청구액과 다를 수 있어요.</b> 검침일과 검침 기간(계절·일수), 복지할인·다자녀·사회적 배려 대상자 할인, 공동난방·중앙난방, 아파트 관리비 항목(공용 전기·공용 가스), 계약종별 차이, 월별 평균열량·단가 변동, TV 수신료·연체료·계량기 교체비 유무에 따라 실제 고지서 금액은 달라집니다. 이 계산기는 참고용 예상 금액을 보여 드려요.</p>
+    <p class="disclaimer"><b>실제 청구액과 다를 수 있어요.</b> 검침일과 검침 기간(계절·일수), 복지할인·다자녀·사회적 배려 대상자 할인, 공동난방·중앙난방, 아파트 관리비 항목(공용 전기·공용 가스), 계약종별 차이, 월별 평균열량·단가 변동, 도시가스 끝수 처리(반올림·절사) 차이(±수 원), TV 수신료·연체료·계량기 교체비 유무에 따라 실제 고지서 금액은 달라집니다. 이 계산기는 참고용 예상 금액을 보여 드려요.</p>
   </section>
 
   <footer>생활한입 · 생활 계산기 3호 · 난방비·전기요금 계산기<br>© 2026 생활한입</footer>
@@ -567,8 +569,9 @@
    · 부가가치세 10%(원 미만 4사5입) · 전력산업기반기금 2.7%(10원 미만 절사), 청구금액 10원 미만 절사
    [도시가스 — 서울도시가스 주택용(서울)]
    · 요금단가 22.5268원/MJ (2026-12-01 시행, 취사·난방 동일) · 기본요금 1,250원/월
-   · 평균열량 42.642MJ/㎥ (2026-12-23 조회) · 온압보정계수 0.9940 (서울, 2026-06-01~)
+   · 평균열량 42.642MJ/㎥ (예시값, 2026-12-23 조회) · 온압보정계수 0.9940 (서울, 2026-06-01~ · 서울도시가스 온압보정계수.xlsx)
    · 부가가치세 10%
+   · 끝수 처리: 공표 산식에 규정이 없어 사용요금·부가세 원 단위 반올림(±수 원 차이 가능)
    ===================================================================== */
 var ENERGY_RATES_2026 = {
   asOf: '2026-12-24',
@@ -822,7 +825,7 @@ function calcGasReverse(bill, opt) {
 
     if (!isRev) {
       $('gas-hero-eyebrow').innerHTML = '이번 달 예상 도시가스 요금 <small>' + ENERGY_GAS_REGION[st.region].label + ' 주택용 · 2026-12-01 단가</small>';
-      $('gas-total').innerHTML = fmt(r.total) + '<span class="won">원</span>';
+      $('gas-total').innerHTML = '<span class="approx">약</span>' + fmt(r.total) + '<span class="won">원</span>';
       $('gas-mj').textContent = fmt1(r.mj) + 'MJ';
       $('gas-per-m3').textContent = fmt(r.perM3) + '원';
       $('gas-stat-mj').textContent = fmt1(r.mj) + 'MJ';
@@ -868,7 +871,7 @@ function calcGasReverse(bill, opt) {
     $('gas-r-charge').textContent = fmt(isRev ? Math.round(r.charge) : r.charge) + '원';
     $('gas-r-supply').textContent = fmt(isRev ? Math.round(r.supply) : r.supply) + '원';
     $('gas-r-vat').textContent = fmt(vatShow) + '원';
-    $('gas-r-total').textContent = fmt(isRev ? r.bill : r.total) + '원';
+    $('gas-r-total').textContent = (isRev ? '' : '약 ') + fmt(isRev ? r.bill : r.total) + '원';
 
     /* 안내 문구 */
     var gw = '';
@@ -876,12 +879,12 @@ function calcGasReverse(bill, opt) {
       if (r.supply <= r.basic) {
         gw = '입력한 요금이 기본요금(' + fmt(r.basic) + '원)보다 작아서 사용량을 계산할 수 없어요.';
       } else {
-        gw = '청구금액 ' + fmt(r.bill) + '원을 부가세 포함 금액으로 보고, 공급가액 ' + fmt(r.supply) + '원에서 기본요금을 뺀 뒤 단가로 나눠 약 ' + fmt1(r.m3) + '㎥로 역산했어요. 실제 검침 사용량과는 검침일·평균열량에 따라 조금 다를 수 있어요.';
+        gw = '청구금액 ' + fmt(r.bill) + '원을 부가세 포함 금액으로 보고, 공급가액 ' + fmt(r.supply) + '원에서 기본요금을 뺀 뒤 단가로 나눠 약 ' + fmt1(r.m3) + '㎥로 역산했어요. 실제 검침 사용량과는 검침일·평균열량·보정계수(예시값)에 따라 조금 다를 수 있어요.';
       }
     } else if (r.m3 <= 0) {
       gw = '사용량을 넣으면 예상 요금이 바로 계산돼요. 사용량이 없어도 기본요금은 부과돼요.';
     } else {
-      gw = '이 달 평균열량을 고지서 값으로 바꾸면 금액이 더 정확해져요. 예: 80㎥ · 평균열량 42.642 → 사용열량 ' + fmt1(r.mj) + 'MJ.';
+      gw = '기본값 평균열량 42.642와 보정계수는 예시값이에요. 고지서에 찍힌 평균열량·온압보정계수를 넣으면 금액이 더 정확해져요. 예: 80㎥ · 평균열량 42.642 → 사용열량 ' + fmt1(r.mj) + 'MJ.';
     }
     $('gas-warn').textContent = gw;
 
@@ -923,7 +926,7 @@ function calcGasReverse(bill, opt) {
         '· 공급가액: ' + fmt(rv.supply) + '원 (기본요금 ' + fmt(rv.basic) + '원 + 사용요금 ' + fmt(rv.charge) + '원)',
         '· 사용열량: ' + fmt1(rv.mj) + 'MJ',
         '· 추정 사용량: ' + fmt1(rv.m3) + '㎥ (보정계수 ' + fmtAdj(rv.adj) + ' · 평균열량 ' + fmtHeat(rv.heat) + 'MJ/㎥)',
-        '* 2026-12-24 기준 ' + ENERGY_GAS_REGION[g.region].label + ' 주택용 ' + fmtRate(rv.rate) + '원/MJ · 참고용, 실제 청구액과 다를 수 있음'
+        '* 2026-12-24 기준 ' + ENERGY_GAS_REGION[g.region].label + ' 주택용 ' + fmtRate(rv.rate) + '원/MJ · 평균열량·보정계수는 예시값(고지서 값 권장) · 참고용, 실제 청구액과 다를 수 있음'
       ].join('\n');
     }
     var b = calcGasBill(g.m3, g.opt);
@@ -935,8 +938,8 @@ function calcGasReverse(bill, opt) {
       '· 사용요금: ' + fmt(b.charge) + '원 (' + fmtRate(b.rate) + '원/MJ)',
       '· 공급가액: ' + fmt(b.supply) + '원',
       '· 부가가치세: ' + fmt(b.vat) + '원',
-      '· 예상 청구금액: ' + fmt(b.total) + '원',
-      '* 2026-12-24 기준 ' + ENERGY_GAS_REGION[g.region].label + ' 주택용 ' + fmtRate(b.rate) + '원/MJ(2026-12-01) · 참고용, 실제 청구액과 다를 수 있음'
+      '· 예상 청구금액: 약 ' + fmt(b.total) + '원 (±수 원 차이 가능)',
+      '* 2026-12-24 기준 ' + ENERGY_GAS_REGION[g.region].label + ' 주택용 ' + fmtRate(b.rate) + '원/MJ(2026-12-01) · 평균열량·보정계수는 예시값(고지서 값 권장) · 참고용, 실제 청구액과 다를 수 있음'
     ].join('\n');
   }
   function fmt15(n) { return (Math.round(n * 10) / 10).toLocaleString('ko-KR'); }
