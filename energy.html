@@ -681,6 +681,9 @@ function calcGasReverse(bill, opt) {
   function fmt(n) { return Math.round(n).toLocaleString('ko-KR'); }
   function fmt1(n) { return (Math.round(n * 10) / 10).toLocaleString('ko-KR', { minimumFractionDigits: 0, maximumFractionDigits: 1 }); }
   function fmt2(n) { return (Math.round(n * 100) / 100).toLocaleString('ko-KR', { minimumFractionDigits: 0, maximumFractionDigits: 2 }); }
+  function fmtHeat(n) { return Number(n).toLocaleString('ko-KR', { minimumFractionDigits: 0, maximumFractionDigits: 3 }); }
+  function fmtAdj(n) { return Number(n).toFixed(4); }
+  function fmtRate(n) { return Number(n).toLocaleString('ko-KR', { minimumFractionDigits: 0, maximumFractionDigits: 4 }); }
   function parseNum(v) { var s = String(v).replace(/[^0-9.\-]/g, ''); var n = parseFloat(s); return isNaN(n) ? 0 : n; }
   function parseNumComma(v) { var s = String(v).replace(/[^0-9]/g, ''); var n = parseInt(s, 10); return isNaN(n) ? 0 : n; }
 
@@ -800,7 +803,7 @@ function calcGasReverse(bill, opt) {
     var r = isRev ? calcGasReverse(st.bill, opt) : calcGasBill(st.m3, opt);
 
     /* 상세 설정 요약 */
-    $('gas-opt-sum').textContent = '평균열량 ' + fmt1(opt.heat) + ' · 보정 ' + fmt2(opt.adj) + ' · 단가 ' + fmt2(opt.rate);
+    $('gas-opt-sum').textContent = '평균열량 ' + fmtHeat(opt.heat) + ' · 보정 ' + fmtAdj(opt.adj) + ' · 단가 ' + fmtRate(opt.rate);
 
     $('gas-opt').querySelector('summary').setAttribute('aria-label', '고지서 값으로 정밀 조정');
 
@@ -842,12 +845,12 @@ function calcGasReverse(bill, opt) {
     var m3 = isRev ? r.m3 : r.m3;
     $('gas-row-m3').hidden = !isRev;
     if (isRev) {
-      $('gas-r-m3-rate').textContent = '역산 사용량 · 보정계수 ' + fmt2(r.adj) + ' · 평균열량 ' + fmt1(r.heat) + 'MJ';
+      $('gas-r-m3-rate').textContent = '역산 사용량 · 보정계수 ' + fmtAdj(r.adj) + ' · 평균열량 ' + fmtHeat(r.heat) + 'MJ';
       $('gas-r-m3').textContent = fmt1(m3) + '㎥';
     }
-    $('gas-r-mj-rate').textContent = (isRev ? fmt1(m3) + '㎥' : fmt(r.m3) + '㎥ × 보정계수 ' + fmt2(r.adj)) + ' × 평균열량 ' + fmt1(r.heat) + 'MJ';
+    $('gas-r-mj-rate').textContent = (isRev ? fmt1(m3) + '㎥' : fmt(r.m3) + '㎥ × 보정계수 ' + fmtAdj(r.adj)) + ' × 평균열량 ' + fmtHeat(r.heat) + 'MJ';
     $('gas-r-mj').textContent = fmt1(r.mj) + 'MJ';
-    $('gas-r-charge-rate').textContent = fmt1(r.mj) + 'MJ × ' + fmt2(r.rate) + '원';
+    $('gas-r-charge-rate').textContent = fmt1(r.mj) + 'MJ × ' + fmtRate(r.rate) + '원';
     $('gas-r-charge').textContent = fmt(isRev ? Math.round(r.charge) : r.charge) + '원';
     $('gas-r-supply').textContent = fmt(isRev ? Math.round(r.supply) : r.supply) + '원';
     $('gas-r-vat').textContent = fmt(vatShow) + '원';
@@ -905,7 +908,7 @@ function calcGasReverse(bill, opt) {
         '도시가스 역산 · 서울 주택용 · 월 요금 ' + fmt(g.bill) + '원(부가세 포함)',
         '· 공급가액: ' + fmt(rv.supply) + '원 (기본요금 ' + fmt(rv.basic) + '원 + 사용요금 ' + fmt(rv.charge) + '원)',
         '· 사용열량: ' + fmt1(rv.mj) + 'MJ',
-        '· 추정 사용량: ' + fmt1(rv.m3) + '㎥ (보정계수 ' + fmt2(rv.adj) + ' · 평균열량 ' + fmt1(rv.heat) + 'MJ/㎥)',
+        '· 추정 사용량: ' + fmt1(rv.m3) + '㎥ (보정계수 ' + fmtAdj(rv.adj) + ' · 평균열량 ' + fmtHeat(rv.heat) + 'MJ/㎥)',
         '* 2026-12-24 기준 서울도시가스 서울 주택용 22.5268원/MJ · 참고용, 실제 청구액과 다를 수 있음'
       ].join('\n');
     }
@@ -913,9 +916,9 @@ function calcGasReverse(bill, opt) {
     return [
       '[난방비·전기요금 계산 결과 · 생활한입]',
       '도시가스 · 서울 주택용 · ' + fmt(b.m3) + '㎥',
-      '· 사용열량: ' + fmt1(b.mj) + 'MJ (' + fmt(b.m3) + '㎥ × 보정 ' + fmt2(b.adj) + ' × 평균열량 ' + fmt1(b.heat) + ')',
+      '· 사용열량: ' + fmt1(b.mj) + 'MJ (' + fmt(b.m3) + '㎥ × 보정 ' + fmtAdj(b.adj) + ' × 평균열량 ' + fmtHeat(b.heat) + ')',
       '· 기본요금: ' + fmt(b.basic) + '원',
-      '· 사용요금: ' + fmt(b.charge) + '원 (' + fmt2(b.rate) + '원/MJ)',
+      '· 사용요금: ' + fmt(b.charge) + '원 (' + fmtRate(b.rate) + '원/MJ)',
       '· 공급가액: ' + fmt(b.supply) + '원',
       '· 부가가치세: ' + fmt(b.vat) + '원',
       '· 예상 청구금액: ' + fmt(b.total) + '원',
@@ -1055,9 +1058,9 @@ function calcGasReverse(bill, opt) {
       renderGas();
     });
     el.addEventListener('blur', function () {
-      if (id === 'gas-heat') el.value = fmt1(state.gas.opt.heat);
-      if (id === 'gas-adj') el.value = fmt2(state.gas.opt.adj);
-      if (id === 'gas-rate') el.value = fmt2(state.gas.opt.rate);
+      if (id === 'gas-heat') el.value = fmtHeat(state.gas.opt.heat);
+      if (id === 'gas-adj') el.value = fmtAdj(state.gas.opt.adj);
+      if (id === 'gas-rate') el.value = fmtRate(state.gas.opt.rate);
       if (id === 'gas-basic') el.value = fmt(state.gas.opt.basic);
     });
   });
