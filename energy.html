@@ -444,8 +444,8 @@
             <td><span class="lab">기본요금</span><span class="rate" id="gas-r-basic-rate">주택용 월 1,250원 (부가세 별도)</span></td>
             <td class="amt" id="gas-r-basic">1,250원</td>
           </tr>
-          <tr id="gas-row-m3">
-            <td><span class="lab">사용량</span><span class="rate" id="gas-r-m3-rate">80㎥ × 보정계수 0.9940</span></td>
+          <tr id="gas-row-m3" hidden>
+            <td><span class="lab">역산 사용량</span><span class="rate" id="gas-r-m3-rate">보정계수 0.9940 · 평균열량 42.642MJ</span></td>
             <td class="amt" id="gas-r-m3">79.52㎥</td>
           </tr>
           <tr>
@@ -845,10 +845,10 @@ function calcGasReverse(bill, opt) {
     var m3 = isRev ? r.m3 : r.m3;
     $('gas-row-m3').hidden = !isRev;
     if (isRev) {
-      $('gas-r-m3-rate').textContent = '역산 사용량 · 보정계수 ' + fmtAdj(r.adj) + ' · 평균열량 ' + fmtHeat(r.heat) + 'MJ';
+      $('gas-r-m3-rate').textContent = '보정계수 ' + fmtAdj(r.adj) + ' × 평균열량 ' + fmtHeat(r.heat) + 'MJ';
       $('gas-r-m3').textContent = fmt1(m3) + '㎥';
     }
-    $('gas-r-mj-rate').textContent = (isRev ? fmt1(m3) + '㎥' : fmt(r.m3) + '㎥ × 보정계수 ' + fmtAdj(r.adj)) + ' × 평균열량 ' + fmtHeat(r.heat) + 'MJ';
+    $('gas-r-mj-rate').textContent = (isRev ? '역산 ' + fmt1(m3) + '㎥' : fmt(r.m3) + '㎥ × 보정계수 ' + fmtAdj(r.adj)) + ' × 평균열량 ' + fmtHeat(r.heat) + 'MJ';
     $('gas-r-mj').textContent = fmt1(r.mj) + 'MJ';
     $('gas-r-charge-rate').textContent = fmt1(r.mj) + 'MJ × ' + fmtRate(r.rate) + '원';
     $('gas-r-charge').textContent = fmt(isRev ? Math.round(r.charge) : r.charge) + '원';
