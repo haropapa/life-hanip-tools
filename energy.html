@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f1f3d">
+<title>난방비·전기요금 계산기 (한전 주택용·서울 도시가스) | 생활한입</title>
+<meta name="description" content="이번 달 전기 사용량(kWh)과 도시가스 사용량(㎥)을 넣으면 한전 주택용 누진요금(기본요금·전력량요금·기후환경요금·연료비조정요금·부가세·전력기금)과 서울 도시가스 주택용 요금을 항목별로 계산해 드려요. 생활한입 생활 계산기 3호.">
+<style>
+  :root{
+    --navy:#0f1f3d; --navy2:#1b3560; --emerald:#0ea371; --emerald-d:#0b8a5f;
+    --mint:#e7faf2; --mint-line:#bdeedb; --amber:#d98a12; --amber-bg:#fff4dd; --amber-line:#f3d9a4;
+    --blue:#2f6fd6; --blue-bg:#eaf1fd; --blue-line:#c4d7f6;
+    --ink:#12213c; --muted:#6b7890; --line:#e7ebf2; --bg:#eef3fa; --card:#ffffff;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html,body{margin:0; padding:0;}
+  body{
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+    color:var(--ink); line-height:1.5; letter-spacing:-0.01em;
+    background:linear-gradient(180deg,#e8f0fb 0%, #f3f6fb 340px, #f5f7fb 100%) fixed;
+    min-height:100vh;
+    font-variant-numeric: tabular-nums;
+  }
+  button{font-family:inherit; cursor:pointer;}
+  a{color:inherit;}
+  .wrap{max-width:500px; margin:0 auto; padding:22px 16px 56px;}
+
+  /* ---------- header ---------- */
+  header{padding:4px 4px 2px;}
+  .brand{display:inline-flex; align-items:center; gap:7px; font-size:12.5px; font-weight:700; color:var(--navy2); letter-spacing:0; text-decoration:none;}
+  .brand-dot{display:inline-flex; align-items:center; justify-content:center; width:20px; height:20px; border-radius:7px; background:var(--emerald); color:#fff; font-size:11px; font-weight:800;}
+  h1{font-size:28px; line-height:1.22; font-weight:800; margin:12px 0 8px; color:var(--navy); letter-spacing:-0.03em;}
+  h1 em{font-style:normal; color:var(--emerald-d);}
+  .sub{font-size:14px; color:var(--muted); margin:0 0 12px; max-width:440px;}
+  .badge{display:inline-flex; align-items:center; gap:6px; font-size:11.5px; font-weight:700; color:var(--amber); background:var(--amber-bg); border:1px solid var(--amber-line); padding:5px 10px; border-radius:999px; line-height:1.3;}
+  .badge i{width:6px; height:6px; border-radius:50%; background:var(--amber); display:inline-block;}
+
+  /* ---------- tabs ---------- */
+  .tabs{display:flex; gap:6px; background:#e3eaf5; border-radius:16px; padding:5px; margin-top:16px;}
+  .tabs button{flex:1; border:0; background:transparent; border-radius:12px; padding:12px 6px; font-size:14px; font-weight:800; color:var(--muted); letter-spacing:-0.01em; transition:all .15s;}
+  .tabs button.on{background:#fff; color:var(--navy); box-shadow:0 2px 10px rgba(15,31,61,.12);}
+  .tabs button:focus-visible{outline:3px solid var(--emerald); outline-offset:1px;}
+
+  /* ---------- cards ---------- */
+  .card{background:var(--card); border-radius:20px; padding:18px 18px 16px; margin-top:14px; box-shadow:0 6px 22px rgba(15,31,61,.06); border:1px solid rgba(15,31,61,.04);}
+  .card h2{font-size:15px; font-weight:800; color:var(--navy); margin:0 0 10px; letter-spacing:-0.02em; display:flex; align-items:baseline; justify-content:space-between; gap:8px;}
+  .card h2 small{font-size:11.5px; font-weight:600; color:var(--muted);}
+
+  /* ---------- inputs ---------- */
+  .seg{display:flex; background:#edf1f7; border-radius:14px; padding:4px; gap:4px;}
+  .seg button{flex:1; min-width:0; border:0; background:transparent; border-radius:11px; padding:10px 4px; font-size:13.5px; font-weight:700; color:var(--muted); transition:all .15s; white-space:nowrap;}
+  .seg button.on{background:#fff; color:var(--navy); box-shadow:0 2px 8px rgba(15,31,61,.10);}
+  .seg button:disabled{opacity:.45; cursor:default;}
+  .seg.small{flex:none;}
+  .seg.small button{flex:none; padding:8px 12px; font-size:12.5px;}
+
+  .field-label{display:flex; justify-content:space-between; align-items:baseline; margin:16px 2px 6px; font-size:13px; font-weight:700; color:var(--navy2);}
+  .field-label .hint{font-size:11.5px; font-weight:500; color:var(--muted);}
+
+  .amount-box{display:flex; align-items:center; gap:6px; border:2px solid #dde4ef; border-radius:16px; padding:10px 14px; background:#fff; transition:border-color .15s, box-shadow .15s;}
+  .amount-box:focus-within{border-color:var(--emerald); box-shadow:0 0 0 4px rgba(14,163,113,.10);}
+  .amount-box input{border:0; outline:0; width:100%; font:inherit; font-size:26px; font-weight:800; color:var(--navy); text-align:right; letter-spacing:-0.02em; background:transparent; min-width:0;}
+  .amount-box .unit{font-size:16px; font-weight:700; color:var(--muted); flex:none;}
+  .mini-box{display:flex; align-items:center; border:1.5px solid #dde4ef; border-radius:12px; padding:7px 11px; background:#fff; width:150px; flex:none;}
+  .mini-box:focus-within{border-color:var(--emerald);}
+  .mini-box input{border:0; outline:0; width:100%; font:inherit; font-size:14.5px; font-weight:700; text-align:right; color:var(--navy); background:transparent; min-width:0;}
+  .mini-box .unit{font-size:11.5px; color:var(--muted); margin-left:4px; white-space:nowrap;}
+
+  input[type=range]{ -webkit-appearance:none; appearance:none; width:100%; height:30px; background:transparent; margin:8px 0 0; display:block; }
+  input[type=range]::-webkit-slider-runnable-track{height:8px; border-radius:999px; background:linear-gradient(90deg, #2fd39a, #7aa7ff);}
+  input[type=range]::-webkit-slider-thumb{ -webkit-appearance:none; appearance:none; width:26px; height:26px; border-radius:50%; background:#fff; border:3px solid var(--emerald); box-shadow:0 3px 8px rgba(15,31,61,.22); margin-top:-9px; }
+  input[type=range]::-moz-range-track{height:8px; border-radius:999px; background:linear-gradient(90deg, #2fd39a, #7aa7ff);}
+  input[type=range]::-moz-range-thumb{width:22px; height:22px; border-radius:50%; background:#fff; border:3px solid var(--emerald); box-shadow:0 3px 8px rgba(15,31,61,.22);}
+  input[type=range]:focus-visible{outline:3px solid rgba(14,163,113,.35); outline-offset:2px; border-radius:10px;}
+  .range-scale{display:flex; justify-content:space-between; font-size:11px; color:var(--muted); font-weight:600; margin:0 2px;}
+
+  .chips{display:flex; flex-wrap:wrap; gap:6px; margin-top:9px;}
+  .chip{border:1px solid #d9e0ec; background:#f8fafd; border-radius:999px; padding:7px 11px; font-size:12.5px; font-weight:700; color:var(--navy2); transition:transform .08s, background .15s;}
+  .chip:active{transform:scale(.96);}
+  .chip.plus{background:var(--mint); border-color:var(--mint-line); color:var(--emerald-d);}
+  .chip.sel{background:var(--navy); border-color:var(--navy); color:#fff;}
+
+  .row{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:11px 2px 0; border-top:1px solid var(--line); margin-top:12px;}
+  .row .lab{font-size:13px; font-weight:700; color:var(--navy2); min-width:0;}
+  .row .lab small{display:block; font-size:11px; font-weight:500; color:var(--muted); margin-top:1px; line-height:1.4;}
+
+  .note-row{font-size:11.5px; color:var(--muted); margin:10px 2px 0; line-height:1.5;}
+  .note-row b{color:var(--navy2); font-weight:700;}
+
+  /* ---------- details (advanced) ---------- */
+  details.opt{margin-top:14px; padding:0; overflow:hidden; border:1px solid var(--line); border-radius:14px; background:#fafbfe;}
+  details.opt > summary{list-style:none; display:flex; align-items:center; justify-content:space-between; gap:10px; padding:12px 14px; cursor:pointer; font-size:12.5px; font-weight:800; color:var(--navy2); user-select:none;}
+  details.opt > summary::-webkit-details-marker{display:none;}
+  details.opt > summary .sum-val{font-size:11px; font-weight:600; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  details.opt > summary .chev{flex:none; width:8px; height:8px; border-right:2px solid var(--muted); border-bottom:2px solid var(--muted); transform:rotate(45deg); transition:transform .18s; margin-left:2px;}
+  details.opt[open] > summary .chev{transform:rotate(-135deg);}
+  details.opt[open] > summary{border-bottom:1px solid var(--line);}
+  .opt-body{padding:2px 14px 14px;}
+  .opt-body .row:first-child{border-top:0; margin-top:0;}
+  .opt-body .mini-box{width:132px;}
+
+  /* ---------- result hero ---------- */
+  .hero{margin-top:16px; border-radius:24px; padding:20px 18px 18px; color:#fff; position:relative; overflow:hidden;
+    background:linear-gradient(155deg,#0e1d3a 0%, #16325e 58%, #0c6f57 145%);
+    box-shadow:0 14px 34px rgba(15,31,61,.24);}
+  .hero::after{content:""; position:absolute; right:-60px; top:-60px; width:190px; height:190px; border-radius:50%; background:radial-gradient(circle, rgba(16,185,129,.35), rgba(16,185,129,0) 70%); pointer-events:none;}
+  .hero > *{position:relative; z-index:1;}
+  .hero .eyebrow{font-size:12.5px; font-weight:700; color:#8fe9c9; letter-spacing:.02em;}
+  .hero .eyebrow small{display:inline-block; font-weight:600; color:#b9cbe6; margin-left:4px; font-size:11.5px;}
+  .hero .big{font-size:38px; font-weight:800; letter-spacing:-0.035em; line-height:1.15; margin:4px 0 2px; word-break:keep-all;}
+  .hero .big .won{font-size:20px; font-weight:700; margin-left:2px; color:#cfe9ff;}
+  .hero .annual{font-size:12.5px; color:#b9cbe6; font-weight:600; line-height:1.5;}
+  .hero .annual b{color:#fff; font-weight:800;}
+  .stats{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:16px;}
+  .stat{background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.10); border-radius:13px; padding:9px 8px; min-width:0;}
+  .stat .k{font-size:10.5px; color:#a7bcd9; font-weight:600;}
+  .stat .v{font-size:12.5px; font-weight:800; margin-top:2px; letter-spacing:-0.02em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .bar{display:flex; height:12px; border-radius:999px; overflow:hidden; background:rgba(255,255,255,.16); margin-top:16px;}
+  .bar span{display:block; height:100%; transition:width .25s ease;}
+  .bar .b-basic{background:#7aa7ff;}
+  .bar .b-usage{background:#2fd39a;}
+  .bar .b-climate{background:#f5b94a;}
+  .bar .b-fuel{background:#c79bff;}
+  .bar .b-supply{background:#2fd39a;}
+  .bar .b-gbasic{background:#7aa7ff;}
+  .bar .b-vat{background:#f5b94a;}
+  .legend{display:flex; flex-wrap:wrap; gap:6px 12px; margin-top:9px; font-size:11px; color:#c9d7ec; font-weight:600;}
+  .legend i{display:inline-block; width:8px; height:8px; border-radius:3px; margin-right:4px; vertical-align:0;}
+
+  /* ---------- receipt table ---------- */
+  .tbl{width:100%; border-collapse:collapse; font-size:14px;}
+  .tbl td{padding:9px 0; border-bottom:1px solid #eff2f7; vertical-align:middle;}
+  .tbl td.amt{text-align:right; font-weight:700; white-space:nowrap; padding-left:10px;}
+  .tbl td .lab{font-weight:700; color:var(--navy2);}
+  .tbl td .rate{display:block; font-size:11.5px; color:var(--muted); font-weight:500; margin-top:1px; line-height:1.4;}
+  .tbl tr.sub td{border-bottom:0; border-top:2px solid #dfe6f0; padding-top:11px; font-weight:800; font-size:14.5px; color:var(--navy);}
+  .tbl tr.sub td.amt{color:var(--navy);}
+  .tbl tr.total td{border-bottom:0; border-top:2px solid #dfe6f0; padding-top:12px; font-weight:800; font-size:16px; color:var(--navy);}
+  .tbl tr.total td.amt{color:var(--emerald-d); font-size:17px;}
+  .tbl tr.muted td{color:var(--muted);}
+  .tbl tr.zero td{opacity:.45;}
+  .flag{display:inline-block; font-size:10px; font-weight:700; color:var(--amber); background:var(--amber-bg); border:1px solid var(--amber-line); border-radius:5px; padding:1px 4px; margin-left:4px; vertical-align:1px;}
+  .flag.super{color:#fff; background:#d64545; border-color:#d64545;}
+
+  /* ---------- callout ---------- */
+  .callout{font-size:12px; line-height:1.55; border-radius:12px; padding:10px 12px; margin:12px 0 0;}
+  .callout.info{background:var(--blue-bg); border:1px solid var(--blue-line); color:#264a86;}
+  .callout.warn{background:var(--amber-bg); border:1px solid var(--amber-line); color:#7a5207;}
+  .callout b{font-weight:800;}
+
+  /* ---------- actions ---------- */
+  .actions{margin-top:16px;}
+  .btn-copy{width:100%; border:0; border-radius:16px; padding:15px; font-size:15.5px; font-weight:800; letter-spacing:-0.01em; background:linear-gradient(180deg,#11b07a,#0c9466); color:#fff; box-shadow:0 8px 20px rgba(14,163,113,.30); transition:transform .08s;}
+  .btn-copy:active{transform:scale(.985);}
+  .bookmark{text-align:center; font-size:12.5px; color:var(--muted); margin:11px 4px 0;}
+
+  /* ---------- other calculators ---------- */
+  .next-grid{display:grid; grid-template-columns:1fr 1fr; gap:9px;}
+  .next{display:block; text-decoration:none; border:1px solid #dbe3ef; border-radius:15px; padding:12px 12px 11px; background:#fafbfe; position:relative;}
+  .next .t{font-size:13.5px; font-weight:800; color:var(--navy2); letter-spacing:-0.02em;}
+  .next .s{font-size:11px; color:var(--muted); margin-top:3px; line-height:1.4;}
+  .next .tag{display:inline-block; margin-top:7px; font-size:10px; font-weight:700; color:var(--emerald-d); background:var(--mint); border-radius:5px; padding:2px 6px;}
+  .next.wide{grid-column:1 / -1; display:flex; align-items:center; justify-content:space-between; gap:10px;}
+  .next .arrow{flex:none; color:var(--emerald-d); font-weight:800;}
+
+  /* ---------- blog ---------- */
+  .blog{display:flex; align-items:center; justify-content:space-between; gap:12px; text-decoration:none; color:inherit;}
+  .blog .bt{font-size:15.5px; font-weight:800; color:var(--navy); letter-spacing:-0.02em;}
+  .blog .bs{font-size:12px; color:var(--muted); margin-top:2px; line-height:1.45;}
+  .blog .go{flex:none; font-size:12.5px; font-weight:800; color:#fff; background:var(--navy); border-radius:12px; padding:9px 12px; white-space:nowrap;}
+
+  /* ---------- notes & sources ---------- */
+  .notes h3{font-size:14px; font-weight:800; color:var(--navy); margin:0 0 8px;}
+  .notes h3 span{font-size:11.5px; font-weight:600; color:var(--muted);}
+  .notes h4{font-size:12.5px; font-weight:800; color:var(--navy2); margin:14px 0 6px;}
+  .note-list{margin:0; padding:0 0 0 2px; list-style:none; font-size:12px; color:#4a5872; line-height:1.55;}
+  .note-list li{position:relative; padding-left:11px; margin-bottom:5px;}
+  .note-list li::before{content:""; position:absolute; left:0; top:7px; width:4px; height:4px; border-radius:50%; background:#9fb0c8;}
+  .note-list b{color:var(--navy2);}
+  .src-list{margin:0; padding:0; list-style:none; font-size:12px; line-height:1.5;}
+  .src-list li{margin-bottom:6px; padding-left:11px; position:relative; word-break:break-all;}
+  .src-list li::before{content:""; position:absolute; left:0; top:7px; width:4px; height:4px; border-radius:50%; background:#9fb0c8;}
+  .src-list a{color:var(--blue); text-decoration:underline; font-weight:600;}
+  .src-list span{color:var(--muted); display:block; font-size:11px;}
+  .disclaimer{font-size:12px; color:#5a6880; background:#f4f7fb; border:1px solid #e3e9f2; border-radius:12px; padding:10px 12px; margin:12px 0 0; line-height:1.55;}
+  footer{margin-top:18px; text-align:center; font-size:11px; color:#95a2b8; line-height:1.6;}
+
+  /* ---------- toast ---------- */
+  .toast{position:fixed; left:50%; bottom:28px; transform:translate(-50%, 16px); background:rgba(15,31,61,.94); color:#fff; font-size:13.5px; font-weight:700; padding:11px 18px; border-radius:999px; opacity:0; pointer-events:none; transition:all .22s ease; z-index:50; box-shadow:0 10px 26px rgba(0,0,0,.25); white-space:nowrap;}
+  .toast.show{opacity:1; transform:translate(-50%, 0);}
+
+  [hidden]{display:none !important;}
+
+  @media (max-width:360px){
+    .wrap{padding:16px 12px 44px;}
+    h1{font-size:25px;}
+    .hero .big{font-size:33px;}
+    .stat .v{font-size:11.5px;}
+    .tabs button{font-size:12.5px;}
+    .seg button{font-size:12.5px;}
+  }
+  @media (min-width:700px){
+    .wrap{padding-top:34px;}
+    .card{padding:22px 22px 20px;}
+    .hero{padding:24px 24px 22px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap" id="calc-app">
+
+  <header>
+    <a class="brand" href="./index.html"><span class="brand-dot">한</span> 생활한입 · 생활 계산기 3호</a>
+    <h1>난방비·전기요금<br><em>계산기</em></h1>
+    <p class="sub">이번 달 전기 사용량(kWh)과 도시가스 사용량(㎥)을 넣으면 한전 주택용 누진요금과 서울 도시가스 주택용 요금을 항목별 영수증처럼 나눠 계산해 드려요.</p>
+    <span class="badge"><i></i>2026-12-24 기준 · 공식 요금표 반영</span>
+  </header>
+
+  <div class="tabs" role="tablist" aria-label="계산기 선택">
+    <button type="button" id="tab-elec" role="tab" aria-selected="true" aria-controls="panel-elec" class="on">⚡ 전기요금</button>
+    <button type="button" id="tab-gas" role="tab" aria-selected="false" aria-controls="panel-gas">🔥 도시가스 난방비</button>
+  </div>
+
+  <!-- ============================================================
+       전기요금 패널
+       ============================================================ -->
+  <section id="panel-elec" role="tabpanel" aria-labelledby="tab-elec">
+
+    <section class="card" aria-label="전기요금 조건 입력">
+      <div class="seg" id="elec-type" role="group" aria-label="주택용 전력 종별">
+        <button type="button" data-type="low" class="on" aria-pressed="true">주택용 저압</button>
+        <button type="button" data-type="high" aria-pressed="false">주택용 고압</button>
+      </div>
+      <p class="note-row">단독주택·빌라 등 대부분 가정은 <b>저압</b>, 아파트 단지가 고압으로 전기를 받으면 <b>고압</b>이에요. 고지서의 계약종별을 확인해 주세요.</p>
+
+      <div class="seg" id="elec-season" role="group" aria-label="계절 선택" style="margin-top:14px">
+        <button type="button" data-season="other" aria-pressed="false">기타계절</button>
+        <button type="button" data-season="summer" aria-pressed="false">하계 7~8월</button>
+        <button type="button" data-season="winter" class="on" aria-pressed="true">동계 12~2월</button>
+      </div>
+      <p class="note-row"><b>하계</b>(7~8월)는 누진 구간이 300·450kWh로 넓어져요. <b>하계·동계</b>에는 1,000kWh를 넘는 사용분에 슈퍼유저요금이 붙어요. 봄·가을(기타계절)은 200·400kWh 구간 그대로이고 슈퍼유저요금이 없어요.</p>
+
+      <div class="field-label"><span>월 사용량</span><span class="hint">슬라이더 또는 직접 입력</span></div>
+      <div class="amount-box">
+        <input id="elec-kwh" type="text" inputmode="numeric" autocomplete="off" value="350" aria-label="월 전기 사용량(kWh)">
+        <span class="unit">kWh</span>
+      </div>
+      <input type="range" id="elec-range" min="0" max="2000" step="10" value="350" aria-label="월 전기 사용량 슬라이더">
+      <div class="range-scale"><span>0</span><span>400</span><span>1,000</span><span>2,000</span></div>
+      <div class="chips" role="group" aria-label="사용량 빠른 선택">
+        <button type="button" class="chip" data-kwh="200">200kWh</button>
+        <button type="button" class="chip" data-kwh="350">350kWh</button>
+        <button type="button" class="chip" data-kwh="450">450kWh</button>
+        <button type="button" class="chip" data-kwh="700">700kWh</button>
+        <button type="button" class="chip" data-kwh="1100">1,100kWh</button>
+      </div>
+    </section>
+
+    <section class="hero" aria-label="예상 전기요금 결과">
+      <div class="eyebrow">이번 달 예상 전기요금 <small id="elec-hero-sub">주택용 저압 · 동계</small></div>
+      <div class="big" id="elec-total">70,640<span class="won">원</span></div>
+      <div class="annual">전기요금계(세전) <b id="elec-base-sum">62,690원</b> · 1kWh당 평균 <b id="elec-unit">201.8원</b></div>
+
+      <div class="stats">
+        <div class="stat"><div class="k">적용 누진 구간</div><div class="v" id="elec-tier">2단계</div></div>
+        <div class="stat"><div class="k">기본요금</div><div class="v" id="elec-basic">1,600원</div></div>
+        <div class="stat"><div class="k">세금·기금</div><div class="v" id="elec-taxsum">7,959원</div></div>
+      </div>
+
+      <div class="bar" aria-hidden="true">
+        <span class="b-basic" id="elec-bar-basic" style="width:2.6%"></span>
+        <span class="b-usage" id="elec-bar-usage" style="width:89.6%"></span>
+        <span class="b-climate" id="elec-bar-climate" style="width:5.0%"></span>
+        <span class="b-fuel" id="elec-bar-fuel" style="width:2.8%"></span>
+      </div>
+      <div class="legend">
+        <span><i style="background:#7aa7ff"></i>기본 <span id="elec-leg-basic">2.6%</span></span>
+        <span><i style="background:#2fd39a"></i>전력량 <span id="elec-leg-usage">89.6%</span></span>
+        <span><i style="background:#f5b94a"></i>기후환경 <span id="elec-leg-climate">5.0%</span></span>
+        <span><i style="background:#c79bff"></i>연료비조정 <span id="elec-leg-fuel">2.8%</span></span>
+      </div>
+    </section>
+
+    <section class="card" aria-label="전기요금 항목별 영수증">
+      <h2>전기요금 영수증 <small id="elec-receipt-sub">한전 주택용 저압 · 동계</small></h2>
+      <table class="tbl">
+        <tbody>
+          <tr>
+            <td><span class="lab">기본요금</span><span class="rate" id="elec-r-basic-rate">2단계(201~400kWh) · 호당 월 1,600원</span></td>
+            <td class="amt" id="elec-r-basic">1,600원</td>
+          </tr>
+          <tr id="elec-row-t1">
+            <td><span class="lab">전력량요금 1구간</span><span class="rate" id="elec-r-t1-rate">처음 200kWh × 120.0원</span></td>
+            <td class="amt" id="elec-r-t1">24,000원</td>
+          </tr>
+          <tr id="elec-row-t2">
+            <td><span class="lab">전력량요금 2구간</span><span class="rate" id="elec-r-t2-rate">다음 150kWh × 214.6원</span></td>
+            <td class="amt" id="elec-r-t2">32,190원</td>
+          </tr>
+          <tr id="elec-row-t3" class="zero">
+            <td><span class="lab">전력량요금 3구간</span><span class="rate" id="elec-r-t3-rate">0kWh × 307.3원</span></td>
+            <td class="amt" id="elec-r-t3">0원</td>
+          </tr>
+          <tr id="elec-row-super" class="zero" hidden>
+            <td><span class="lab">슈퍼유저요금 <span class="flag super">1,000kWh 초과</span></span><span class="rate" id="elec-r-super-rate">0kWh × 736.2원</span></td>
+            <td class="amt" id="elec-r-super">0원</td>
+          </tr>
+          <tr>
+            <td><span class="lab">기후환경요금</span><span class="rate" id="elec-r-climate-rate">350kWh × 9.0원</span></td>
+            <td class="amt" id="elec-r-climate">3,150원</td>
+          </tr>
+          <tr>
+            <td><span class="lab">연료비조정요금</span><span class="rate" id="elec-r-fuel-rate">350kWh × +5.0원 (2026 4분기·2027 1분기 동결)</span></td>
+            <td class="amt" id="elec-r-fuel">1,750원</td>
+          </tr>
+          <tr class="sub">
+            <td>전기요금계</td>
+            <td class="amt" id="elec-r-chargebase">62,690원</td>
+          </tr>
+          <tr>
+            <td><span class="lab">부가가치세</span><span class="rate">전기요금계 × 10% · 원 미만 4사5입</span></td>
+            <td class="amt" id="elec-r-vat">6,269원</td>
+          </tr>
+          <tr>
+            <td><span class="lab">전력산업기반기금</span><span class="rate">전기요금계 × 2.7% · 10원 미만 절사</span></td>
+            <td class="amt" id="elec-r-fund">1,690원</td>
+          </tr>
+          <tr class="total">
+            <td>청구금액 (예상)</td>
+            <td class="amt" id="elec-r-total">70,640원</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="note-row" id="elec-warn"></p>
+      <p class="note-row">전기요금계는 기본요금·전력량요금·기후환경요금·연료비조정요금의 합이에요. 여기에 부가가치세와 전력산업기반기금을 더하고 10원 미만을 버린 금액이 예상 청구금액이에요. TV 수신료·복지할인·에너지캐시백은 반영하지 않았어요.</p>
+    </section>
+  </section>
+
+  <!-- ============================================================
+       도시가스 패널
+       ============================================================ -->
+  <section id="panel-gas" role="tabpanel" aria-labelledby="tab-gas" hidden>
+
+    <section class="card" aria-label="도시가스 조건 입력">
+      <div class="seg" id="gas-mode" role="group" aria-label="계산 방식">
+        <button type="button" data-mode="usage" class="on" aria-pressed="true">사용량으로 계산</button>
+        <button type="button" data-mode="bill" aria-pressed="false">월 요금으로 역산</button>
+      </div>
+
+      <div id="gas-usage-block">
+        <div class="field-label"><span>도시가스 사용량</span><span class="hint">슬라이더 또는 직접 입력</span></div>
+        <div class="amount-box">
+          <input id="gas-m3" type="text" inputmode="numeric" autocomplete="off" value="80" aria-label="월 도시가스 사용량(㎥)">
+          <span class="unit">㎥</span>
+        </div>
+        <input type="range" id="gas-range" min="0" max="300" step="1" value="80" aria-label="월 도시가스 사용량 슬라이더">
+        <div class="range-scale"><span>0</span><span>50</span><span>100</span><span>200</span><span>300</span></div>
+        <div class="chips" role="group" aria-label="사용량 빠른 선택">
+          <button type="button" class="chip" data-m3="20">20㎥</button>
+          <button type="button" class="chip" data-m3="50">50㎥</button>
+          <button type="button" class="chip" data-m3="80">80㎥</button>
+          <button type="button" class="chip" data-m3="120">120㎥</button>
+          <button type="button" class="chip" data-m3="150">150㎥</button>
+          <button type="button" class="chip" data-m3="200">200㎥</button>
+        </div>
+      </div>
+
+      <div id="gas-bill-block" hidden>
+        <div class="field-label"><span>월 가스요금</span><span class="hint">부가세 포함 실제 청구금액</span></div>
+        <div class="amount-box">
+          <input id="gas-bill" type="text" inputmode="numeric" autocomplete="off" value="85,400" aria-label="월 도시가스 요금(원)">
+          <span class="unit">원</span>
+        </div>
+        <div class="chips" role="group" aria-label="요금 빠른 선택">
+          <button type="button" class="chip" data-bill="30000">3만원</button>
+          <button type="button" class="chip" data-bill="50000">5만원</button>
+          <button type="button" class="chip" data-bill="80000">8만원</button>
+          <button type="button" class="chip" data-bill="120000">12만원</button>
+          <button type="button" class="chip" data-bill="200000">20만원</button>
+        </div>
+        <p class="note-row">고지서의 <b>당월 청구금액</b>을 넣으면 부가세를 빼고 거꾸로 사용량(㎥)을 추정해요. 미납금·TV 수신료 같은 다른 항목은 빼고 가스요금만 넣어 주세요.</p>
+      </div>
+
+      <details class="opt" id="gas-opt">
+        <summary>
+          <span>고지서 값으로 정밀 조정</span>
+          <span class="sum-val" id="gas-opt-sum">평균열량 42.642 · 보정 0.9940 · 단가 22.5268</span>
+          <span class="chev" aria-hidden="true"></span>
+        </summary>
+        <div class="opt-body">
+          <div class="row">
+            <div class="lab">평균열량<small>서울도시가스 평균열량조회 2026-12-23 · 고지서에 찍힌 값을 넣으면 더 정확해요</small></div>
+            <div class="mini-box"><input id="gas-heat" type="text" inputmode="decimal" autocomplete="off" value="42.642" aria-label="평균열량(MJ/㎥)"><span class="unit">MJ/㎥</span></div>
+          </div>
+          <div class="row">
+            <div class="lab">온압보정계수<small>서울 0.9940 (2026-06-01부터) · 고지서의 보정계수</small></div>
+            <div class="mini-box"><input id="gas-adj" type="text" inputmode="decimal" autocomplete="off" value="0.9940" aria-label="온압보정계수"></div>
+          </div>
+          <div class="row">
+            <div class="lab">요금단가<small>서울 주택용 22.5268원/MJ (2026-12-01 시행) · 취사·난방 동일</small></div>
+            <div class="mini-box"><input id="gas-rate" type="text" inputmode="decimal" autocomplete="off" value="22.5268" aria-label="요금단가(원/MJ)"><span class="unit">원/MJ</span></div>
+          </div>
+          <div class="row">
+            <div class="lab">기본요금<small>주택용 월 1,250원 (부가세 별도)</small></div>
+            <div class="mini-box"><input id="gas-basic" type="text" inputmode="numeric" autocomplete="off" value="1,250" aria-label="월 기본요금(원)"><span class="unit">원</span></div>
+          </div>
+        </div>
+      </details>
+
+      <div class="callout info">
+        <b>서울 주택용 기준이에요.</b> 도시가스 요금단가는 <b>지역·공급사·용도·계절</b>에 따라 달라요. 서울은 취사·난방 단가가 같지만, 경기 등 다른 지역은 고지서나 공급사 요금표의 단가를 위 ‘고지서 값으로 정밀 조정’에 직접 넣으면 그대로 계산돼요.
+      </div>
+    </section>
+
+    <section class="hero" aria-label="예상 도시가스 요금 결과">
+      <div class="eyebrow" id="gas-hero-eyebrow">이번 달 예상 도시가스 요금 <small>서울 주택용 · 2026-12-01 단가</small></div>
+      <div class="big" id="gas-total">85,400<span class="won">원</span></div>
+      <div class="annual">사용열량 <b id="gas-mj">3,390.9MJ</b> · 1㎥당 약 <b id="gas-per-m3">1,068원</b></div>
+
+      <div class="stats">
+        <div class="stat"><div class="k">사용열량</div><div class="v" id="gas-stat-mj">3,390.9MJ</div></div>
+        <div class="stat"><div class="k">사용요금</div><div class="v" id="gas-stat-charge">76,386원</div></div>
+        <div class="stat"><div class="k">부가가치세</div><div class="v" id="gas-stat-vat">7,764원</div></div>
+      </div>
+
+      <div class="bar" aria-hidden="true">
+        <span class="b-supply" id="gas-bar-charge" style="width:89.4%"></span>
+        <span class="b-gbasic" id="gas-bar-basic" style="width:1.5%"></span>
+        <span class="b-vat" id="gas-bar-vat" style="width:9.1%"></span>
+      </div>
+      <div class="legend">
+        <span><i style="background:#2fd39a"></i>사용요금 <span id="gas-leg-charge">89.4%</span></span>
+        <span><i style="background:#7aa7ff"></i>기본요금 <span id="gas-leg-basic">1.5%</span></span>
+        <span><i style="background:#f5b94a"></i>부가세 <span id="gas-leg-vat">9.1%</span></span>
+      </div>
+    </section>
+
+    <section class="card" aria-label="도시가스 요금 항목별 영수증">
+      <h2>도시가스 요금 영수증 <small>서울도시가스 주택용</small></h2>
+      <table class="tbl">
+        <tbody>
+          <tr>
+            <td><span class="lab">기본요금</span><span class="rate" id="gas-r-basic-rate">주택용 월 1,250원 (부가세 별도)</span></td>
+            <td class="amt" id="gas-r-basic">1,250원</td>
+          </tr>
+          <tr id="gas-row-m3">
+            <td><span class="lab">사용량</span><span class="rate" id="gas-r-m3-rate">80㎥ × 보정계수 0.9940</span></td>
+            <td class="amt" id="gas-r-m3">79.52㎥</td>
+          </tr>
+          <tr>
+            <td><span class="lab">사용열량</span><span class="rate" id="gas-r-mj-rate">79.52㎥ × 평균열량 42.642MJ</span></td>
+            <td class="amt" id="gas-r-mj">3,390.9MJ</td>
+          </tr>
+          <tr>
+            <td><span class="lab">사용요금</span><span class="rate" id="gas-r-charge-rate">3,390.9MJ × 22.5268원</span></td>
+            <td class="amt" id="gas-r-charge">76,386원</td>
+          </tr>
+          <tr class="sub">
+            <td>공급가액 (기본요금 + 사용요금)</td>
+            <td class="amt" id="gas-r-supply">77,636원</td>
+          </tr>
+          <tr>
+            <td><span class="lab">부가가치세</span><span class="rate">공급가액 × 10%</span></td>
+            <td class="amt" id="gas-r-vat">7,764원</td>
+          </tr>
+          <tr class="total">
+            <td>청구금액 (예상)</td>
+            <td class="amt" id="gas-r-total">85,400원</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="note-row" id="gas-warn"></p>
+      <p class="note-row">서울도시가스 공식 산식 <b>{(사용량 × 보정계수) × 평균열량 × 요금단가 + 기본료 + 교체비} + 부가세(10%)</b>에서 교체비·미납금·할인을 뺀 값이에요. 평균열량은 달마다 달라서 고지서에 찍힌 값을 넣는 게 가장 정확해요.</p>
+    </section>
+  </section>
+
+  <!-- ================= 복사 ================= -->
+  <div class="actions">
+    <button type="button" class="btn-copy" id="copy-btn">계산 결과 복사하기</button>
+    <p class="bookmark">🔖 겨울마다 이 페이지를 다시 열지 않게 즐겨찾기(북마크)해 두세요.</p>
+  </div>
+
+  <!-- ================= 다른 생활 계산기 ================= -->
+  <section class="card" aria-label="다른 생활 계산기">
+    <h2>다른 생활 계산기 <small>생활한입</small></h2>
+    <div class="next-grid">
+      <a class="next" href="./salary-2027.html"><div class="t">2027 연봉 실수령액 계산기</div><div class="s">4대보험료·세금 뗀 월 실수령액</div><span class="tag">1호 · 오픈</span></a>
+      <a class="next" href="./lotto.html"><div class="t">로또 6/45 번호 생성기</div><div class="s">투명 추첨기로 번호 뽑기</div><span class="tag">2호 · 오픈</span></a>
+      <a class="next wide" href="./index.html"><div><div class="t">생활 계산기 모음</div><div class="s">모든 계산기를 한곳에서</div></div><span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <!-- ================= 생활한입 ================= -->
+  <section class="card" aria-label="생활한입 블로그 안내">
+    <a class="blog" href="https://m.blog.naver.com/life_hanip" target="_blank" rel="noopener noreferrer">
+      <div>
+        <div class="bt">프로필 링크 → 생활한입 블로그</div>
+        <div class="bs">인스타 프로필 링크의 생활한입 블로그에서 난방비·전기요금 아끼는 법과 생활 계산기를 글로 만나보세요.</div>
+      </div>
+      <span class="go">블로그 가기</span>
+    </a>
+  </section>
+
+  <!-- ================= 기준 · 출처 · 면책 ================= -->
+  <section class="card notes" aria-label="요금표 기준과 출처">
+    <h3>요금표 기준 · 공식 출처 <span>(2026-12-24 확인)</span></h3>
+
+    <h4>⚡ 전기요금 — 한국전력공사 주택용 전력</h4>
+    <ul class="note-list">
+      <li><b>주택용 저압</b> 기본요금 910 / 1,600 / 7,300원 · 전력량요금 120.0 / 214.6 / 307.3원/kWh (200·400kWh 구간, 하계 300·450kWh)</li>
+      <li><b>주택용 고압</b> 기본요금 730 / 1,260 / 6,060원 · 전력량요금 105.0 / 174.0 / 242.3원/kWh</li>
+      <li><b>슈퍼유저요금</b> 하계(7~8월)·동계(12~2월) 1,000kWh 초과분 — 저압 736.2원/kWh · 고압 601.3원/kWh</li>
+      <li><b>기후환경요금 9.0원/kWh</b> (2023-01-01 적용, 변경 공지 없음) · RPS 7.7 + ETS 1.1 + 석탄발전 감축 0.2원</li>
+      <li><b>연료비조정요금 +5.0원/kWh</b> — 2026년 4분기(10~12월) · 2027년 1분기(1~3월)도 동결(한전 2026-12-18 공지)</li>
+      <li><b>부가가치세 10%</b>(전기요금계 × 10%, 원 미만 4사5입) · <b>전력산업기반기금 2.7%</b>(2025-07-01 사용분부터, 10원 미만 절사) · 청구금액 10원 미만 절사</li>
+    </ul>
+
+    <h4>🔥 도시가스 난방비 — 서울도시가스 주택용 (서울)</h4>
+    <ul class="note-list">
+      <li><b>요금단가 22.5268원/MJ</b> (2026-12-01 시행, 취사·난방 동일, 부가세 별도) · <b>기본요금 월 1,250원</b></li>
+      <li><b>평균열량 42.642MJ/㎥</b> — 서울도시가스 평균열량조회 2026-12-23 조회값(달마다 달라짐, 고지서 값 우선)</li>
+      <li><b>온압보정계수 0.9940</b> — 서울, 2026-06-01부터 적용(서울도시가스 온압보정계수 자료)</li>
+      <li>공식 산식 <b>{(사용량 × 보정계수) × 평균열량 × 요금단가 + 기본료 + 교체비} + 부가세(10%)</b></li>
+    </ul>
+
+    <h4>공식 출처 링크</h4>
+    <ul class="src-list">
+      <li><a href="https://online.kepco.co.kr/PRM004D00" target="_blank" rel="noopener noreferrer">한전ON 한글 전기요금표 — 주택용(저압/고압)</a><span>online.kepco.co.kr/PRM004D00</span></li>
+      <li><a href="https://www.kepco.co.kr/home/media/newsroom/notice/boardView.do?boardMngNo=14&amp;boardNo=2759" target="_blank" rel="noopener noreferrer">한전 공지 — 2026년 4분기 연료비조정단가 산정내역 (+5.0원/kWh)</a><span>kepco.co.kr (2026-09-21)</span></li>
+      <li><a href="https://www.kepco.co.kr/home/media/newsroom/notice/boardView.do?boardMngNo=14&amp;boardNo=2872" target="_blank" rel="noopener noreferrer">한전 공지 — 2027년 1분기 연료비조정단가 산정내역 (+5.0원/kWh)</a><span>kepco.co.kr (2026-12-18)</span></li>
+      <li><a href="https://cyber.kepco.co.kr/ckepco/front/jsp/CY/H/C/CYHCHP00211.jsp" target="_blank" rel="noopener noreferrer">한전 사이버지점 — 기후환경요금 안내 (9.0원/kWh)</a><span>cyber.kepco.co.kr</span></li>
+      <li><a href="https://www.easylaw.go.kr/CSA/template/hwp/csm/1008/2-1-1-16/parsed/content.view.html?v=20261208" target="_blank" rel="noopener noreferrer">찾기 쉬운 생활법령정보 — 주택용전력 전기요금 계산 (전력산업기반기금 2.7% 등)</a><span>easylaw.go.kr</span></li>
+      <li><a href="https://www.seoulgas.co.kr/common/print/gasPaymentPrint?gaspaySeq=0000000231" target="_blank" rel="noopener noreferrer">서울도시가스 가스요금표 (서울, 2026-12-01 시행 · 주택용 22.5268원/MJ, 기본 1,250원)</a><span>seoulgas.co.kr</span></li>
+      <li><a href="https://www.seoulgas.co.kr/front/customer/infoGasPay" target="_blank" rel="noopener noreferrer">서울도시가스 가스요금안내 — 요금산정방법 · 온압보정계수</a><span>seoulgas.co.kr/front/customer/infoGasPay</span></li>
+      <li><a href="https://www.seoulgas.co.kr/front/payment/selectHeat" target="_blank" rel="noopener noreferrer">서울도시가스 평균열량조회</a><span>seoulgas.co.kr/front/payment/selectHeat</span></li>
+    </ul>
+
+    <p class="disclaimer"><b>실제 청구액과 다를 수 있어요.</b> 검침일과 검침 기간(계절·일수), 복지할인·다자녀·사회적 배려 대상자 할인, 공동난방·중앙난방, 아파트 관리비 항목(공용 전기·공용 가스), 계약종별 차이, 월별 평균열량·단가 변동, TV 수신료·연체료·계량기 교체비 유무에 따라 실제 고지서 금액은 달라집니다. 이 계산기는 참고용 예상 금액을 보여 드려요.</p>
+  </section>
+
+  <footer>생활한입 · 생활 계산기 3호 · 난방비·전기요금 계산기<br>© 2026 생활한입</footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite">결과를 복사했어요</div>
+<noscript><p style="text-align:center;padding:20px;color:#6b7890">이 계산기는 JavaScript가 켜져 있어야 동작합니다.</p></noscript>
+
+<script>
+/* =====================================================================
+   ENERGY_RATES_2026 — 난방비·전기요금 계산용 요금표 상수 (한 곳에 모아 둔 블록)
+   기준 확인일: 2026-12-24 (KST)
+
+   [전기 — 한국전력공사 주택용 전력]
+   · 요금표: 한전ON 한글 전기요금표 주택용(저압/고압) — 기본요금·전력량요금(저압 910/1,600/7,300원,
+     120.0/214.6/307.3원/kWh · 고압 730/1,260/6,060원, 105.0/174.0/242.3원/kWh), 하계 300·450kWh 구간,
+     하계·동계 1,000kWh 초과 슈퍼유저요금(저압 736.2원 · 고압 601.3원/kWh)
+   · 기후환경요금 9.0원/kWh (2023-01-01 적용)
+   · 연료비조정요금 +5.0원/kWh (2026년 4분기 · 2027년 1분기 동일)
+   · 부가가치세 10%(원 미만 4사5입) · 전력산업기반기금 2.7%(10원 미만 절사), 청구금액 10원 미만 절사
+   [도시가스 — 서울도시가스 주택용(서울)]
+   · 요금단가 22.5268원/MJ (2026-12-01 시행, 취사·난방 동일) · 기본요금 1,250원/월
+   · 평균열량 42.642MJ/㎥ (2026-12-23 조회) · 온압보정계수 0.9940 (서울, 2026-06-01~)
+   · 부가가치세 10%
+   ===================================================================== */
+var ENERGY_RATES_2026 = {
+  asOf: '2026-12-24',
+  elec: {
+    climate: 9.0,
+    fuel: 5.0,
+    vat: 0.10,
+    fund: 0.027,
+    low:  { basic: [910, 1600, 7300],  tier: [120.0, 214.6, 307.3], super: 736.2 },
+    high: { basic: [730, 1260, 6060],  tier: [105.0, 174.0, 242.3], super: 601.3 }
+  },
+  gas: {
+    heat: 42.642,
+    adj: 0.9940,
+    rate: 22.5268,
+    basic: 1250,
+    vat: 0.10
+  }
+};
+
+/* ===== CALC-CORE-START ===== */
+function erFloorWon(x) { return Math.floor(x + 1e-9); }
+function erFloor10(x) { return Math.floor((x + 1e-9) / 10) * 10; }
+function erHalfUpWon(x) { return Math.floor(x + 0.5 + 1e-9); }
+
+/* 전기요금: kwh, type('low'|'high'), season('other'|'summer'|'winter') */
+function calcElectricity(kwh, type, season) {
+  var R = ENERGY_RATES_2026.elec;
+  var r = (type === 'high') ? R.high : R.low;
+  var kwhN = Math.max(0, Number(kwh) || 0);
+  var isSummer = (season === 'summer');
+  var superSeason = isSummer || (season === 'winter');
+  var t1 = isSummer ? 300 : 200;
+  var t2 = isSummer ? 450 : 400;
+
+  var k1 = Math.min(kwhN, t1);
+  var k2 = Math.max(0, Math.min(kwhN, t2) - t1);
+  var k3 = Math.max(0, Math.min(kwhN, superSeason ? 1000 : kwhN) - t2);
+  var ks = superSeason ? Math.max(0, kwhN - 1000) : 0;
+
+  var tierIdx = (kwhN <= t1) ? 0 : (kwhN <= t2 ? 1 : 2);
+  var basic = r.basic[tierIdx];
+  var c1 = erFloorWon(k1 * r.tier[0]);
+  var c2 = erFloorWon(k2 * r.tier[1]);
+  var c3 = erFloorWon(k3 * r.tier[2]);
+  var cs = erFloorWon(ks * r.super);
+  var usage = c1 + c2 + c3 + cs;
+  var climate = erFloorWon(kwhN * R.climate);
+  var fuel = erFloorWon(kwhN * R.fuel);
+  var chargeBase = basic + usage + climate + fuel;
+  var vat = erHalfUpWon(chargeBase * R.vat);
+  var fund = erFloor10(chargeBase * R.fund);
+  var total = erFloor10(chargeBase + vat + fund);
+
+  return {
+    kwh: kwhN, type: (type === 'high') ? 'high' : 'low', season: season,
+    t1: t1, t2: t2, superSeason: superSeason, tier: tierIdx + 1,
+    k1: k1, k2: k2, k3: k3, ks: ks,
+    basic: basic, c1: c1, c2: c2, c3: c3, cs: cs, usage: usage,
+    climate: climate, fuel: fuel, chargeBase: chargeBase,
+    vat: vat, fund: fund, total: total,
+    taxsum: vat + fund,
+    unit: kwhN > 0 ? Math.round(total / kwhN * 10) / 10 : 0
+  };
+}
+
+/* 도시가스 요금(사용량 기준): m3, opt{heat, adj, rate, basic} */
+function calcGasBill(m3, opt) {
+  var G = ENERGY_RATES_2026.gas;
+  opt = opt || {};
+  var heat = (opt.heat !== undefined && opt.heat !== null) ? Number(opt.heat) : G.heat;
+  var adj = (opt.adj !== undefined && opt.adj !== null) ? Number(opt.adj) : G.adj;
+  var rate = (opt.rate !== undefined && opt.rate !== null) ? Number(opt.rate) : G.rate;
+  var basic = (opt.basic !== undefined && opt.basic !== null) ? Number(opt.basic) : G.basic;
+  var m3N = Math.max(0, Number(m3) || 0);
+
+  var corrected = m3N * adj;
+  var mj = corrected * heat;
+  var charge = erHalfUpWon(mj * rate);
+  var supply = charge + basic;
+  var vat = erHalfUpWon(supply * G.vat);
+  var total = supply + vat;
+
+  return {
+    mode: 'usage', m3: m3N, heat: heat, adj: adj, rate: rate, basic: basic,
+    corrected: corrected, mj: mj, charge: charge, supply: supply, vat: vat, total: total,
+    perM3: m3N > 0 ? Math.round(total / m3N) : 0
+  };
+}
+
+/* 도시가스 요금 역산(월 요금 → 사용량): bill은 부가세 포함 청구금액 */
+function calcGasReverse(bill, opt) {
+  var G = ENERGY_RATES_2026.gas;
+  opt = opt || {};
+  var heat = (opt.heat !== undefined && opt.heat !== null) ? Number(opt.heat) : G.heat;
+  var adj = (opt.adj !== undefined && opt.adj !== null) ? Number(opt.adj) : G.adj;
+  var rate = (opt.rate !== undefined && opt.rate !== null) ? Number(opt.rate) : G.rate;
+  var basic = (opt.basic !== undefined && opt.basic !== null) ? Number(opt.basic) : G.basic;
+  var billN = Math.max(0, Number(bill) || 0);
+
+  var supply = billN / (1 + G.vat);
+  var charge = Math.max(0, supply - basic);
+  var mj = (rate > 0) ? (charge / rate) : 0;
+  var denom = adj * heat;
+  var m3 = (denom > 0) ? (mj / denom) : 0;
+
+  return {
+    mode: 'bill', bill: billN, heat: heat, adj: adj, rate: rate, basic: basic,
+    supply: supply, charge: charge, mj: mj, m3: m3,
+    perM3: m3 > 0 ? Math.round(billN / m3) : 0
+  };
+}
+/* ===== CALC-CORE-END ===== */
+
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  function fmt(n) { return Math.round(n).toLocaleString('ko-KR'); }
+  function fmt1(n) { return (Math.round(n * 10) / 10).toLocaleString('ko-KR', { minimumFractionDigits: 0, maximumFractionDigits: 1 }); }
+  function fmt2(n) { return (Math.round(n * 100) / 100).toLocaleString('ko-KR', { minimumFractionDigits: 0, maximumFractionDigits: 2 }); }
+  function parseNum(v) { var s = String(v).replace(/[^0-9.\-]/g, ''); var n = parseFloat(s); return isNaN(n) ? 0 : n; }
+  function parseNumComma(v) { var s = String(v).replace(/[^0-9]/g, ''); var n = parseInt(s, 10); return isNaN(n) ? 0 : n; }
+
+  var state = {
+    tab: 'elec',
+    elec: { kwh: 350, type: 'low', season: 'winter' },
+    gas: { mode: 'usage', m3: 80, bill: 85400,
+           opt: { heat: 42.642, adj: 0.9940, rate: 22.5268, basic: 1250 } }
+  };
+
+  var SEASON_LABEL = { other: '기타계절(3~6·9~11월)', summer: '하계(7~8월)', winter: '동계(12~2월)' };
+  var TYPE_LABEL = { low: '주택용 저압', high: '주택용 고압' };
+
+  /* ===================== 전기요금 렌더 ===================== */
+  function renderElectricity() {
+    var st = state.elec;
+    var r = calcElectricity(st.kwh, st.type, st.season);
+    var R = ENERGY_RATES_2026.elec;
+    var tr = (st.type === 'high') ? R.high : R.low;
+    var baseLabel = TYPE_LABEL[st.type] + ' · ' + (st.season === 'summer' ? '하계' : (st.season === 'winter' ? '동계' : '기타계절'));
+
+    $('elec-hero-sub').textContent = baseLabel;
+    $('elec-receipt-sub').textContent = '한전 ' + baseLabel;
+    $('elec-total').innerHTML = fmt(r.total) + '<span class="won">원</span>';
+    $('elec-base-sum').textContent = fmt(r.chargeBase) + '원';
+    $('elec-unit').textContent = fmt1(r.unit) + '원';
+    $('elec-tier').textContent = r.tier + '단계';
+    $('elec-basic').textContent = fmt(r.basic) + '원';
+    $('elec-taxsum').textContent = fmt(r.taxsum) + '원';
+
+    /* 막대 비율 (전기요금계 기준) */
+    var b = r.chargeBase || 1;
+    var pB = r.basic / b * 100, pU = r.usage / b * 100, pC = r.climate / b * 100, pF = r.fuel / b * 100;
+    $('elec-bar-basic').style.width = pB.toFixed(1) + '%';
+    $('elec-bar-usage').style.width = pU.toFixed(1) + '%';
+    $('elec-bar-climate').style.width = pC.toFixed(1) + '%';
+    $('elec-bar-fuel').style.width = pF.toFixed(1) + '%';
+    $('elec-leg-basic').textContent = pB.toFixed(1) + '%';
+    $('elec-leg-usage').textContent = pU.toFixed(1) + '%';
+    $('elec-leg-climate').textContent = pC.toFixed(1) + '%';
+    $('elec-leg-fuel').textContent = pF.toFixed(1) + '%';
+
+    /* 영수증 */
+    var tierRange = r.tier === 1 ? (st.season === 'summer' ? '300kWh 이하' : '200kWh 이하')
+                  : (r.tier === 2 ? (st.season === 'summer' ? '301~450kWh' : '201~400kWh')
+                                  : (st.season === 'summer' ? '450kWh 초과' : '400kWh 초과'));
+    $('elec-r-basic-rate').textContent = r.tier + '단계(' + tierRange + ') · 호당 월 ' + fmt(r.basic) + '원';
+    $('elec-r-basic').textContent = fmt(r.basic) + '원';
+
+    $('elec-r-t1-rate').textContent = '처음 ' + fmt(r.k1) + 'kWh × ' + tr.tier[0].toFixed(1) + '원';
+    $('elec-r-t1').textContent = fmt(r.c1) + '원';
+    $('elec-r-t2-rate').textContent = '다음 ' + fmt(r.k2) + 'kWh × ' + tr.tier[1].toFixed(1) + '원';
+    $('elec-r-t2').textContent = fmt(r.c2) + '원';
+    $('elec-r-t3-rate').textContent = fmt(r.k3) + 'kWh × ' + tr.tier[2].toFixed(1) + '원';
+    $('elec-r-t3').textContent = fmt(r.c3) + '원';
+    $('elec-row-t3').className = r.k3 > 0 ? '' : 'zero';
+    $('elec-row-t2').className = r.k2 > 0 ? '' : 'zero';
+
+    var superRow = $('elec-row-super');
+    if (r.ks > 0) {
+      superRow.hidden = false;
+      superRow.className = '';
+      $('elec-r-super-rate').textContent = fmt(r.ks) + 'kWh × ' + tr.super.toFixed(1) + '원';
+      $('elec-r-super').textContent = fmt(r.cs) + '원';
+    } else {
+      superRow.hidden = true;
+      superRow.className = 'zero';
+    }
+
+    $('elec-r-climate-rate').textContent = fmt(r.kwh) + 'kWh × ' + R.climate.toFixed(1) + '원';
+    $('elec-r-climate').textContent = fmt(r.climate) + '원';
+    $('elec-r-fuel-rate').textContent = fmt(r.kwh) + 'kWh × +' + R.fuel.toFixed(1) + '원 (2026 4분기·2027 1분기 동결)';
+    $('elec-r-fuel').textContent = fmt(r.fuel) + '원';
+    $('elec-r-chargebase').textContent = fmt(r.chargeBase) + '원';
+    $('elec-r-vat').textContent = fmt(r.vat) + '원';
+    $('elec-r-fund').textContent = fmt(r.fund) + '원';
+    $('elec-r-total').textContent = fmt(r.total) + '원';
+
+    /* 안내 문구 */
+    var warn = '';
+    if (r.ks > 0) {
+      warn = '1,000kWh를 넘은 ' + fmt(r.ks) + 'kWh에는 슈퍼유저요금(' + tr.super.toFixed(1) + '원/kWh)이 적용됐어요. ' + fmt(r.ks) + 'kWh만 줄여도 ' + fmt(Math.round(r.ks * (tr.super - tr.tier[2]))) + '원 이상 아낄 수 있어요.';
+    } else if (r.superSeason && r.kwh > 800) {
+      var toSuper = Math.ceil(1000 - r.kwh);
+      warn = '1,000kWh까지 ' + fmt(toSuper) + 'kWh 남았어요. 넘는 사용분부터 ' + tr.super.toFixed(1) + '원/kWh 슈퍼유저요금이 붙어요.';
+    } else if (!r.superSeason && r.kwh > 1000) {
+      warn = '기타계절(봄·가을)은 1,000kWh를 넘어도 슈퍼유저요금이 없어요. 3구간 단가(' + tr.tier[2].toFixed(1) + '원/kWh)가 그대로 적용돼요.';
+    } else if (r.kwh <= r.t1) {
+      warn = (r.t1 - r.kwh) + 'kWh 더 쓰면 2단계로 넘어가 기본요금이 ' + fmt(tr.basic[1]) + '원으로 올라요.';
+    } else if (r.kwh <= r.t2) {
+      warn = (r.t2 - r.kwh) + 'kWh 더 쓰면 3단계로 넘어가 기본요금이 ' + fmt(tr.basic[2]) + '원으로 올라요.';
+    } else {
+      warn = '이미 3단계예요. 3구간 단가(' + tr.tier[2].toFixed(1) + '원/kWh)는 남은 사용량 전체에 붙어요.';
+    }
+    $('elec-warn').textContent = warn;
+
+    $('elec-kwh').value = fmt(r.kwh);
+    var rng = $('elec-range');
+    rng.value = Math.min(Number(rng.max), r.kwh);
+  }
+
+  /* ===================== 도시가스 렌더 ===================== */
+  function gasOptFromInputs() {
+    return {
+      heat: parseNum($('gas-heat').value),
+      adj: parseNum($('gas-adj').value),
+      rate: parseNum($('gas-rate').value),
+      basic: parseNumComma($('gas-basic').value)
+    };
+  }
+
+  function renderGas() {
+    var st = state.gas;
+    var opt = st.opt;
+    var G = ENERGY_RATES_2026.gas;
+    var isRev = (st.mode === 'bill');
+    var r = isRev ? calcGasReverse(st.bill, opt) : calcGasBill(st.m3, opt);
+
+    /* 상세 설정 요약 */
+    $('gas-opt-sum').textContent = '평균열량 ' + fmt1(opt.heat) + ' · 보정 ' + fmt2(opt.adj) + ' · 단가 ' + fmt2(opt.rate);
+
+    $('gas-opt').querySelector('summary').setAttribute('aria-label', '고지서 값으로 정밀 조정');
+
+    if (!isRev) {
+      $('gas-hero-eyebrow').innerHTML = '이번 달 예상 도시가스 요금 <small>서울 주택용 · 2026-12-01 단가</small>';
+      $('gas-total').innerHTML = fmt(r.total) + '<span class="won">원</span>';
+      $('gas-mj').textContent = fmt1(r.mj) + 'MJ';
+      $('gas-per-m3').textContent = fmt(r.perM3) + '원';
+      $('gas-stat-mj').textContent = fmt1(r.mj) + 'MJ';
+      $('gas-stat-charge').textContent = fmt(r.charge) + '원';
+      $('gas-stat-vat').textContent = fmt(r.vat) + '원';
+    } else {
+      $('gas-hero-eyebrow').innerHTML = '월 요금으로 역산한 사용량 <small>서울 주택용 · 부가세 포함 ' + fmt(r.bill) + '원 기준</small>';
+      $('gas-total').innerHTML = fmt1(r.m3) + '<span class="won">㎥</span>';
+      $('gas-mj').textContent = fmt1(r.mj) + 'MJ';
+      $('gas-per-m3').textContent = fmt(r.perM3) + '원';
+      $('gas-stat-mj').textContent = fmt1(r.mj) + 'MJ';
+      $('gas-stat-charge').textContent = fmt(r.charge) + '원';
+      $('gas-stat-vat').textContent = fmt(r.bill - r.supply) + '원';
+    }
+
+    /* 막대 비율 (청구금액 기준) */
+    var total = isRev ? (r.bill || 1) : (r.total || 1);
+    var chargeShow = isRev ? Math.round(r.charge) : r.charge;
+    var basicShow = r.basic;
+    var vatShow = isRev ? Math.round(r.bill - r.supply) : r.vat;
+    var pCh = chargeShow / total * 100, pBa = basicShow / total * 100, pVat = vatShow / total * 100;
+    $('gas-bar-charge').style.width = pCh.toFixed(1) + '%';
+    $('gas-bar-basic').style.width = pBa.toFixed(1) + '%';
+    $('gas-bar-vat').style.width = pVat.toFixed(1) + '%';
+    $('gas-leg-charge').textContent = pCh.toFixed(1) + '%';
+    $('gas-leg-basic').textContent = pBa.toFixed(1) + '%';
+    $('gas-leg-vat').textContent = pVat.toFixed(1) + '%';
+
+    /* 영수증 */
+    $('gas-r-basic-rate').textContent = '주택용 월 ' + fmt(r.basic) + '원 (부가세 별도)';
+    $('gas-r-basic').textContent = fmt(r.basic) + '원';
+
+    var m3 = isRev ? r.m3 : r.m3;
+    $('gas-row-m3').hidden = !isRev;
+    if (isRev) {
+      $('gas-r-m3-rate').textContent = '역산 사용량 · 보정계수 ' + fmt2(r.adj) + ' · 평균열량 ' + fmt1(r.heat) + 'MJ';
+      $('gas-r-m3').textContent = fmt1(m3) + '㎥';
+    }
+    $('gas-r-mj-rate').textContent = (isRev ? fmt1(m3) + '㎥' : fmt(r.m3) + '㎥ × 보정계수 ' + fmt2(r.adj)) + ' × 평균열량 ' + fmt1(r.heat) + 'MJ';
+    $('gas-r-mj').textContent = fmt1(r.mj) + 'MJ';
+    $('gas-r-charge-rate').textContent = fmt1(r.mj) + 'MJ × ' + fmt2(r.rate) + '원';
+    $('gas-r-charge').textContent = fmt(isRev ? Math.round(r.charge) : r.charge) + '원';
+    $('gas-r-supply').textContent = fmt(isRev ? Math.round(r.supply) : r.supply) + '원';
+    $('gas-r-vat').textContent = fmt(vatShow) + '원';
+    $('gas-r-total').textContent = fmt(isRev ? r.bill : r.total) + '원';
+
+    /* 안내 문구 */
+    var gw = '';
+    if (isRev) {
+      if (r.supply <= r.basic) {
+        gw = '입력한 요금이 기본요금(' + fmt(r.basic) + '원)보다 작아서 사용량을 계산할 수 없어요.';
+      } else {
+        gw = '청구금액 ' + fmt(r.bill) + '원을 부가세 포함 금액으로 보고, 공급가액 ' + fmt(r.supply) + '원에서 기본요금을 뺀 뒤 단가로 나눠 약 ' + fmt1(r.m3) + '㎥로 역산했어요. 실제 검침 사용량과는 검침일·평균열량에 따라 조금 다를 수 있어요.';
+      }
+    } else if (r.m3 <= 0) {
+      gw = '사용량을 넣으면 예상 요금이 바로 계산돼요. 사용량이 없어도 기본요금은 부과돼요.';
+    } else {
+      gw = '이 달 평균열량을 고지서 값으로 바꾸면 금액이 더 정확해져요. 예: 80㎥ · 평균열량 42.642 → 사용열량 ' + fmt1(r.mj) + 'MJ.';
+    }
+    $('gas-warn').textContent = gw;
+
+    $('gas-m3').value = fmt(st.m3);
+    $('gas-range').value = Math.min(Number($('gas-range').max), st.m3);
+  }
+
+  /* ===================== 복사 ===================== */
+  var toastTimer = null;
+  function showToast(msg) {
+    var t = $('toast'); t.textContent = msg; t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove('show'); }, 1900);
+  }
+  function buildCopyText() {
+    if (state.tab === 'elec') {
+      var st = state.elec;
+      var r = calcElectricity(st.kwh, st.type, st.season);
+      var tr = (st.type === 'high') ? ENERGY_RATES_2026.elec.high : ENERGY_RATES_2026.elec.low;
+      return [
+        '[난방비·전기요금 계산 결과 · 생활한입]',
+        '전기 · ' + TYPE_LABEL[st.type] + ' · ' + SEASON_LABEL[st.season] + ' · ' + fmt15(r.kwh) + 'kWh',
+        '· 기본요금: ' + fmt(r.basic) + '원 (' + r.tier + '단계)',
+        '· 전력량요금: ' + fmt(r.usage) + '원 (1구간 ' + fmt(r.c1) + ' / 2구간 ' + fmt(r.c2) + ' / 3구간 ' + fmt(r.c3) + (r.cs ? ' / 슈퍼유저 ' + fmt(r.cs) : '') + ')',
+        '· 기후환경요금: ' + fmt(r.climate) + '원 (9.0원/kWh)',
+        '· 연료비조정요금: ' + fmt(r.fuel) + '원 (+5.0원/kWh)',
+        '· 전기요금계: ' + fmt(r.chargeBase) + '원',
+        '· 부가가치세: ' + fmt(r.vat) + '원 / 전력산업기반기금: ' + fmt(r.fund) + '원',
+        '· 예상 청구금액: ' + fmt(r.total) + '원 (1kWh당 평균 ' + fmt1(r.unit) + '원)',
+        '* 2026-12-24 기준 한전 주택용 요금표·연료비조정 +5원/kWh·기후환경 9원/kWh·기금 2.7% · 참고용, 실제 청구액과 다를 수 있음'
+      ].join('\n');
+    }
+    var g = state.gas;
+    if (g.mode === 'bill') {
+      var rv = calcGasReverse(g.bill, g.opt);
+      return [
+        '[난방비·전기요금 계산 결과 · 생활한입]',
+        '도시가스 역산 · 서울 주택용 · 월 요금 ' + fmt(g.bill) + '원(부가세 포함)',
+        '· 공급가액: ' + fmt(rv.supply) + '원 (기본요금 ' + fmt(rv.basic) + '원 + 사용요금 ' + fmt(rv.charge) + '원)',
+        '· 사용열량: ' + fmt1(rv.mj) + 'MJ',
+        '· 추정 사용량: ' + fmt1(rv.m3) + '㎥ (보정계수 ' + fmt2(rv.adj) + ' · 평균열량 ' + fmt1(rv.heat) + 'MJ/㎥)',
+        '* 2026-12-24 기준 서울도시가스 서울 주택용 22.5268원/MJ · 참고용, 실제 청구액과 다를 수 있음'
+      ].join('\n');
+    }
+    var b = calcGasBill(g.m3, g.opt);
+    return [
+      '[난방비·전기요금 계산 결과 · 생활한입]',
+      '도시가스 · 서울 주택용 · ' + fmt(b.m3) + '㎥',
+      '· 사용열량: ' + fmt1(b.mj) + 'MJ (' + fmt(b.m3) + '㎥ × 보정 ' + fmt2(b.adj) + ' × 평균열량 ' + fmt1(b.heat) + ')',
+      '· 기본요금: ' + fmt(b.basic) + '원',
+      '· 사용요금: ' + fmt(b.charge) + '원 (' + fmt2(b.rate) + '원/MJ)',
+      '· 공급가액: ' + fmt(b.supply) + '원',
+      '· 부가가치세: ' + fmt(b.vat) + '원',
+      '· 예상 청구금액: ' + fmt(b.total) + '원',
+      '* 2026-12-24 기준 서울도시가스 서울 주택용 22.5268원/MJ(2026-12-01) · 참고용, 실제 청구액과 다를 수 있음'
+    ].join('\n');
+  }
+  function fmt15(n) { return (Math.round(n * 10) / 10).toLocaleString('ko-KR'); }
+
+  $('copy-btn').addEventListener('click', function () {
+    var text = buildCopyText();
+    var done = function () { showToast('결과를 복사했어요'); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text, done); });
+    } else {
+      fallbackCopy(text, done);
+    }
+  });
+  function fallbackCopy(text, onDone) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.left = '-9999px';
+      document.body.appendChild(ta); ta.select();
+      document.execCommand('copy'); document.body.removeChild(ta); onDone();
+    } catch (e) { showToast('복사가 어려워요. 길게 눌러 직접 복사해 주세요'); }
+  }
+
+  /* ===================== 탭 전환 ===================== */
+  function setTab(tab) {
+    state.tab = tab;
+    var isElec = tab === 'elec';
+    $('panel-elec').hidden = !isElec;
+    $('panel-gas').hidden = isElec;
+    $('tab-elec').classList.toggle('on', isElec);
+    $('tab-gas').classList.toggle('on', !isElec);
+    $('tab-elec').setAttribute('aria-selected', isElec ? 'true' : 'false');
+    $('tab-gas').setAttribute('aria-selected', isElec ? 'false' : 'true');
+  }
+  $('tab-elec').addEventListener('click', function () { setTab('elec'); });
+  $('tab-gas').addEventListener('click', function () { setTab('gas'); });
+
+  /* ===================== 전기 입력 ===================== */
+  $('elec-kwh').addEventListener('input', function () {
+    var v = parseNumComma(this.value);
+    state.elec.kwh = Math.min(5000, Math.max(0, v));
+    this.value = fmt(state.elec.kwh);
+    renderElectricity();
+  });
+  $('elec-kwh').addEventListener('blur', function () {
+    if (state.elec.kwh === 0) { state.elec.kwh = 10; }
+    renderElectricity();
+  });
+  $('elec-range').addEventListener('input', function () {
+    state.elec.kwh = Number(this.value);
+    renderElectricity();
+  });
+  document.querySelectorAll('#elec-type button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      state.elec.type = b.getAttribute('data-type');
+      document.querySelectorAll('#elec-type button').forEach(function (x) {
+        var on = x === b;
+        x.classList.toggle('on', on);
+        x.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      renderElectricity();
+    });
+  });
+  document.querySelectorAll('#elec-season button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      state.elec.season = b.getAttribute('data-season');
+      document.querySelectorAll('#elec-season button').forEach(function (x) {
+        var on = x === b;
+        x.classList.toggle('on', on);
+        x.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      renderElectricity();
+    });
+  });
+  document.querySelectorAll('.chips [data-kwh]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      state.elec.kwh = Number(b.getAttribute('data-kwh'));
+      renderElectricity();
+    });
+  });
+
+  /* ===================== 도시가스 입력 ===================== */
+  $('gas-m3').addEventListener('input', function () {
+    state.gas.m3 = Math.min(2000, Math.max(0, parseNumComma(this.value)));
+    this.value = fmt(state.gas.m3);
+    renderGas();
+  });
+  $('gas-range').addEventListener('input', function () {
+    state.gas.m3 = Number(this.value);
+    renderGas();
+  });
+  document.querySelectorAll('.chips [data-m3]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      state.gas.m3 = Number(b.getAttribute('data-m3'));
+      renderGas();
+    });
+  });
+  $('gas-bill').addEventListener('input', function () {
+    state.gas.bill = Math.min(10000000, Math.max(0, parseNumComma(this.value)));
+    this.value = fmt(state.gas.bill);
+    renderGas();
+  });
+  document.querySelectorAll('.chips [data-bill]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      state.gas.bill = Number(b.getAttribute('data-bill'));
+      $('gas-bill').value = fmt(state.gas.bill);
+      renderGas();
+    });
+  });
+  document.querySelectorAll('#gas-mode button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      state.gas.mode = b.getAttribute('data-mode');
+      document.querySelectorAll('#gas-mode button').forEach(function (x) {
+        var on = x === b;
+        x.classList.toggle('on', on);
+        x.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      $('gas-usage-block').hidden = state.gas.mode !== 'usage';
+      $('gas-bill-block').hidden = state.gas.mode !== 'bill';
+      renderGas();
+    });
+  });
+
+  ['gas-heat', 'gas-adj', 'gas-rate', 'gas-basic'].forEach(function (id) {
+    var el = $(id);
+    el.addEventListener('input', function () {
+      var o = gasOptFromInputs();
+      if (id === 'gas-heat' && (o.heat <= 0 || o.heat > 60)) return;
+      if (id === 'gas-adj' && (o.adj <= 0 || o.adj > 2)) return;
+      if (id === 'gas-rate' && (o.rate <= 0 || o.rate > 1000)) return;
+      if (id === 'gas-basic' && (o.basic < 0 || o.basic > 1000000)) return;
+      state.gas.opt = o;
+      renderGas();
+    });
+    el.addEventListener('blur', function () {
+      if (id === 'gas-heat') el.value = fmt1(state.gas.opt.heat);
+      if (id === 'gas-adj') el.value = fmt2(state.gas.opt.adj);
+      if (id === 'gas-rate') el.value = fmt2(state.gas.opt.rate);
+      if (id === 'gas-basic') el.value = fmt(state.gas.opt.basic);
+    });
+  });
+
+  /* ===================== 초기화 ===================== */
+  renderElectricity();
+  renderGas();
+  setTab('elec');
+})();
+</script>
+</body>
+</html>
