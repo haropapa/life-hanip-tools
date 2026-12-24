@@ -348,6 +348,12 @@
         <button type="button" data-mode="bill" aria-pressed="false">월 요금으로 역산</button>
       </div>
 
+      <div class="seg" id="gas-region" role="group" aria-label="기준 지역" style="margin-top:10px">
+        <button type="button" data-region="seoul" class="on" aria-pressed="true">서울 기준</button>
+        <button type="button" data-region="gyeonggi" aria-pressed="false">경기 기준</button>
+      </div>
+      <p class="note-row" id="gas-region-note">기본은 <b>서울도시가스 서울 지역 주택용</b>(2026-12-01 시행 · 22.5268원/MJ · 기본 1,250원) 기준이에요. 경기를 고르면 경기도 주택용(삼천리·서울도시가스 경기 등 · 22.6226원/MJ) 기준으로 바뀌어요.</p>
+
       <div id="gas-usage-block">
         <div class="field-label"><span>도시가스 사용량</span><span class="hint">슬라이더 또는 직접 입력</span></div>
         <div class="amount-box">
@@ -394,11 +400,11 @@
             <div class="mini-box"><input id="gas-heat" type="text" inputmode="decimal" autocomplete="off" value="42.642" aria-label="평균열량(MJ/㎥)"><span class="unit">MJ/㎥</span></div>
           </div>
           <div class="row">
-            <div class="lab">온압보정계수<small>서울 0.9940 (2026-06-01부터) · 고지서의 보정계수</small></div>
+            <div class="lab">온압보정계수<small>서울 0.9940 · 경기도 0.9936 (2026-06-01~) · 고지서 값 우선</small></div>
             <div class="mini-box"><input id="gas-adj" type="text" inputmode="decimal" autocomplete="off" value="0.9940" aria-label="온압보정계수"></div>
           </div>
           <div class="row">
-            <div class="lab">요금단가<small>서울 주택용 22.5268원/MJ (2026-12-01 시행) · 취사·난방 동일</small></div>
+            <div class="lab">요금단가<small>서울 22.5268 · 경기 22.6226원/MJ (2026-12-01 시행) · 취사·난방 동일</small></div>
             <div class="mini-box"><input id="gas-rate" type="text" inputmode="decimal" autocomplete="off" value="22.5268" aria-label="요금단가(원/MJ)"><span class="unit">원/MJ</span></div>
           </div>
           <div class="row">
@@ -409,7 +415,7 @@
       </details>
 
       <div class="callout info">
-        <b>서울 주택용 기준이에요.</b> 도시가스 요금단가는 <b>지역·공급사·용도·계절</b>에 따라 달라요. 서울은 취사·난방 단가가 같지만, 경기 등 다른 지역은 고지서나 공급사 요금표의 단가를 위 ‘고지서 값으로 정밀 조정’에 직접 넣으면 그대로 계산돼요.
+        <b>지역별로 단가가 달라요.</b> 기본은 <b>서울 주택용</b> 기준이고, 경기를 고르면 경기도 주택용 단가로 바뀌어요. 도시가스 요금단가는 <b>지역·공급사·용도·계절</b>에 따라 달라서, 다른 지역이나 공급사는 고지서나 요금표의 단가를 위 ‘고지서 값으로 정밀 조정’에 직접 넣으면 그대로 계산돼요. 지역난방(열요금)·등유·LPG·심야전기는 이 계산기 범위 밖이에요.
       </div>
     </section>
 
@@ -437,7 +443,7 @@
     </section>
 
     <section class="card" aria-label="도시가스 요금 항목별 영수증">
-      <h2>도시가스 요금 영수증 <small>서울도시가스 주택용</small></h2>
+      <h2>도시가스 요금 영수증 <small id="gas-receipt-sub">서울도시가스 서울 · 주택용</small></h2>
       <table class="tbl">
         <tbody>
           <tr>
@@ -518,9 +524,10 @@
 
     <h4>🔥 도시가스 난방비 — 서울도시가스 주택용 (서울)</h4>
     <ul class="note-list">
-      <li><b>요금단가 22.5268원/MJ</b> (2026-12-01 시행, 취사·난방 동일, 부가세 별도) · <b>기본요금 월 1,250원</b></li>
-      <li><b>평균열량 42.642MJ/㎥</b> — 서울도시가스 평균열량조회 2026-12-23 조회값(달마다 달라짐, 고지서 값 우선)</li>
-      <li><b>온압보정계수 0.9940</b> — 서울, 2026-06-01부터 적용(서울도시가스 온압보정계수 자료)</li>
+      <li><b>서울 주택용 요금단가 22.5268원/MJ</b> (2026-12-01 시행, 취사·난방 동일, 부가세 별도) · <b>기본요금 월 1,250원</b> — 서울도시가스 서울 지역</li>
+      <li><b>경기 주택용 요금단가 22.6226원/MJ</b> (2026-12-01 시행, 취사·난방 동일) · <b>기본요금 월 1,250원</b> — 경기도(삼천리·서울도시가스 경기 등, 공급사·권역별로 다를 수 있음)</li>
+      <li><b>평균열량 42.642MJ/㎥</b> — 서울도시가스 평균열량조회 2026-12-23 조회값(달마다·지역별로 달라짐, 고지서 값 우선)</li>
+      <li><b>온압보정계수 서울 0.9940 · 경기도 0.9936</b> — 2026-06-01부터 적용(서울도시가스 온압보정계수 자료). 경기도는 공급권역에 따라 조금씩 달라 고지서 값 우선</li>
       <li>공식 산식 <b>{(사용량 × 보정계수) × 평균열량 × 요금단가 + 기본료 + 교체비} + 부가세(10%)</b></li>
     </ul>
 
@@ -532,6 +539,7 @@
       <li><a href="https://cyber.kepco.co.kr/ckepco/front/jsp/CY/H/C/CYHCHP00211.jsp" target="_blank" rel="noopener noreferrer">한전 사이버지점 — 기후환경요금 안내 (9.0원/kWh)</a><span>cyber.kepco.co.kr</span></li>
       <li><a href="https://www.easylaw.go.kr/CSA/template/hwp/csm/1008/2-1-1-16/parsed/content.view.html?v=20261208" target="_blank" rel="noopener noreferrer">찾기 쉬운 생활법령정보 — 주택용전력 전기요금 계산 (전력산업기반기금 2.7% 등)</a><span>easylaw.go.kr</span></li>
       <li><a href="https://www.seoulgas.co.kr/common/print/gasPaymentPrint?gaspaySeq=0000000231" target="_blank" rel="noopener noreferrer">서울도시가스 가스요금표 (서울, 2026-12-01 시행 · 주택용 22.5268원/MJ, 기본 1,250원)</a><span>seoulgas.co.kr</span></li>
+      <li><a href="https://www.seoulgas.co.kr/common/print/gasPaymentPrint?gaspaySeq=0000000232" target="_blank" rel="noopener noreferrer">서울도시가스 가스요금표 (경기, 2026-12-01 시행 · 주택용 22.6226원/MJ, 기본 1,250원)</a><span>seoulgas.co.kr</span></li>
       <li><a href="https://www.seoulgas.co.kr/front/customer/infoGasPay" target="_blank" rel="noopener noreferrer">서울도시가스 가스요금안내 — 요금산정방법 · 온압보정계수</a><span>seoulgas.co.kr/front/customer/infoGasPay</span></li>
       <li><a href="https://www.seoulgas.co.kr/front/payment/selectHeat" target="_blank" rel="noopener noreferrer">서울도시가스 평균열량조회</a><span>seoulgas.co.kr/front/payment/selectHeat</span></li>
     </ul>
@@ -687,10 +695,15 @@ function calcGasReverse(bill, opt) {
   function parseNum(v) { var s = String(v).replace(/[^0-9.\-]/g, ''); var n = parseFloat(s); return isNaN(n) ? 0 : n; }
   function parseNumComma(v) { var s = String(v).replace(/[^0-9]/g, ''); var n = parseInt(s, 10); return isNaN(n) ? 0 : n; }
 
+  var ENERGY_GAS_REGION = {
+    seoul: { label: '서울', place: '서울도시가스 서울', rate: 22.5268, basic: 1250, adj: 0.9940 },
+    gyeonggi: { label: '경기', place: '경기도 주택용(삼천리·서울도시가스 경기 등)', rate: 22.6226, basic: 1250, adj: 0.9936 }
+  };
+
   var state = {
     tab: 'elec',
     elec: { kwh: 350, type: 'low', season: 'winter' },
-    gas: { mode: 'usage', m3: 80, bill: 85400,
+    gas: { region: 'seoul', mode: 'usage', m3: 80, bill: 85400,
            opt: { heat: 42.642, adj: 0.9940, rate: 22.5268, basic: 1250 } }
   };
 
@@ -808,7 +821,7 @@ function calcGasReverse(bill, opt) {
     $('gas-opt').querySelector('summary').setAttribute('aria-label', '고지서 값으로 정밀 조정');
 
     if (!isRev) {
-      $('gas-hero-eyebrow').innerHTML = '이번 달 예상 도시가스 요금 <small>서울 주택용 · 2026-12-01 단가</small>';
+      $('gas-hero-eyebrow').innerHTML = '이번 달 예상 도시가스 요금 <small>' + ENERGY_GAS_REGION[st.region].label + ' 주택용 · 2026-12-01 단가</small>';
       $('gas-total').innerHTML = fmt(r.total) + '<span class="won">원</span>';
       $('gas-mj').textContent = fmt1(r.mj) + 'MJ';
       $('gas-per-m3').textContent = fmt(r.perM3) + '원';
@@ -816,7 +829,7 @@ function calcGasReverse(bill, opt) {
       $('gas-stat-charge').textContent = fmt(r.charge) + '원';
       $('gas-stat-vat').textContent = fmt(r.vat) + '원';
     } else {
-      $('gas-hero-eyebrow').innerHTML = '월 요금으로 역산한 사용량 <small>서울 주택용 · 부가세 포함 ' + fmt(r.bill) + '원 기준</small>';
+      $('gas-hero-eyebrow').innerHTML = '월 요금으로 역산한 사용량 <small>' + ENERGY_GAS_REGION[st.region].label + ' 주택용 · 부가세 포함 ' + fmt(r.bill) + '원 기준</small>';
       $('gas-total').innerHTML = fmt1(r.m3) + '<span class="won">㎥</span>';
       $('gas-mj').textContent = fmt1(r.mj) + 'MJ';
       $('gas-per-m3').textContent = fmt(r.perM3) + '원';
@@ -840,6 +853,7 @@ function calcGasReverse(bill, opt) {
 
     /* 영수증 */
     $('gas-r-basic-rate').textContent = '주택용 월 ' + fmt(r.basic) + '원 (부가세 별도)';
+    $('gas-receipt-sub').textContent = ENERGY_GAS_REGION[st.region].place + ' · 주택용';
     $('gas-r-basic').textContent = fmt(r.basic) + '원';
 
     var m3 = isRev ? r.m3 : r.m3;
@@ -905,24 +919,24 @@ function calcGasReverse(bill, opt) {
       var rv = calcGasReverse(g.bill, g.opt);
       return [
         '[난방비·전기요금 계산 결과 · 생활한입]',
-        '도시가스 역산 · 서울 주택용 · 월 요금 ' + fmt(g.bill) + '원(부가세 포함)',
+        '도시가스 역산 · ' + ENERGY_GAS_REGION[g.region].label + ' 주택용 · 월 요금 ' + fmt(g.bill) + '원(부가세 포함)',
         '· 공급가액: ' + fmt(rv.supply) + '원 (기본요금 ' + fmt(rv.basic) + '원 + 사용요금 ' + fmt(rv.charge) + '원)',
         '· 사용열량: ' + fmt1(rv.mj) + 'MJ',
         '· 추정 사용량: ' + fmt1(rv.m3) + '㎥ (보정계수 ' + fmtAdj(rv.adj) + ' · 평균열량 ' + fmtHeat(rv.heat) + 'MJ/㎥)',
-        '* 2026-12-24 기준 서울도시가스 서울 주택용 22.5268원/MJ · 참고용, 실제 청구액과 다를 수 있음'
+        '* 2026-12-24 기준 ' + ENERGY_GAS_REGION[g.region].label + ' 주택용 ' + fmtRate(rv.rate) + '원/MJ · 참고용, 실제 청구액과 다를 수 있음'
       ].join('\n');
     }
     var b = calcGasBill(g.m3, g.opt);
     return [
       '[난방비·전기요금 계산 결과 · 생활한입]',
-      '도시가스 · 서울 주택용 · ' + fmt(b.m3) + '㎥',
+      '도시가스 · ' + ENERGY_GAS_REGION[g.region].label + ' 주택용 · ' + fmt(b.m3) + '㎥',
       '· 사용열량: ' + fmt1(b.mj) + 'MJ (' + fmt(b.m3) + '㎥ × 보정 ' + fmtAdj(b.adj) + ' × 평균열량 ' + fmtHeat(b.heat) + ')',
       '· 기본요금: ' + fmt(b.basic) + '원',
       '· 사용요금: ' + fmt(b.charge) + '원 (' + fmtRate(b.rate) + '원/MJ)',
       '· 공급가액: ' + fmt(b.supply) + '원',
       '· 부가가치세: ' + fmt(b.vat) + '원',
       '· 예상 청구금액: ' + fmt(b.total) + '원',
-      '* 2026-12-24 기준 서울도시가스 서울 주택용 22.5268원/MJ(2026-12-01) · 참고용, 실제 청구액과 다를 수 있음'
+      '* 2026-12-24 기준 ' + ENERGY_GAS_REGION[g.region].label + ' 주택용 ' + fmtRate(b.rate) + '원/MJ(2026-12-01) · 참고용, 실제 청구액과 다를 수 있음'
     ].join('\n');
   }
   function fmt15(n) { return (Math.round(n * 10) / 10).toLocaleString('ko-KR'); }
@@ -1042,6 +1056,26 @@ function calcGasReverse(bill, opt) {
       });
       $('gas-usage-block').hidden = state.gas.mode !== 'usage';
       $('gas-bill-block').hidden = state.gas.mode !== 'bill';
+      renderGas();
+    });
+  });
+  document.querySelectorAll('#gas-region button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var rg = b.getAttribute('data-region');
+      var R = ENERGY_GAS_REGION[rg];
+      if (!R) return;
+      state.gas.region = rg;
+      state.gas.opt.rate = R.rate;
+      state.gas.opt.basic = R.basic;
+      state.gas.opt.adj = R.adj;
+      $('gas-rate').value = fmtRate(R.rate);
+      $('gas-basic').value = fmt(R.basic);
+      $('gas-adj').value = fmtAdj(R.adj);
+      document.querySelectorAll('#gas-region button').forEach(function (x) {
+        var on = x === b;
+        x.classList.toggle('on', on);
+        x.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
       renderGas();
     });
   });
