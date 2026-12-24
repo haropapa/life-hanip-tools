@@ -472,7 +472,7 @@
             <td class="amt" id="gas-r-vat">7,764원</td>
           </tr>
           <tr class="total">
-            <td>청구금액 (약, 예상)</td>
+            <td id="gas-r-total-lab">청구금액 (약, 예상)</td>
             <td class="amt" id="gas-r-total">약 85,400원</td>
           </tr>
         </tbody>
@@ -871,6 +871,7 @@ function calcGasReverse(bill, opt) {
     $('gas-r-charge').textContent = fmt(isRev ? Math.round(r.charge) : r.charge) + '원';
     $('gas-r-supply').textContent = fmt(isRev ? Math.round(r.supply) : r.supply) + '원';
     $('gas-r-vat').textContent = fmt(vatShow) + '원';
+    $('gas-r-total-lab').textContent = isRev ? '청구금액 (입력값)' : '청구금액 (약, 예상)';
     $('gas-r-total').textContent = (isRev ? '' : '약 ') + fmt(isRev ? r.bill : r.total) + '원';
 
     /* 안내 문구 */
