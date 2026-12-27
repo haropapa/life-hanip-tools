@@ -7,6 +7,7 @@
 - 라이브(1호 계산기): <https://haropapa.github.io/life-hanip-tools/salary-2027.html>
 - 라이브(2호 계산기): <https://haropapa.github.io/life-hanip-tools/lotto.html>
 - 라이브(3호 계산기): <https://haropapa.github.io/life-hanip-tools/energy.html>
+- 라이브(4호 계산기): <https://haropapa.github.io/life-hanip-tools/car-tax.html>
 
 ## 계산기 목록
 
@@ -15,6 +16,7 @@
 | 1호 | 2027 연봉 실수령액 계산기 | 오픈 | [`salary-2027.html`](./salary-2027.html) |
 | 2호 | 로또 6/45 번호 생성기 | 오픈 | [`lotto.html`](./lotto.html) |
 | 3호 | 난방비·전기요금 계산기 (한전 주택용·서울 도시가스) | 오픈 | [`energy.html`](./energy.html) |
+| 4호 | 2027 자동차세 연납 계산기 | 오픈 | [`car-tax.html`](./car-tax.html) |
 | 준비 중 | 부모급여·아동수당 | 준비 중 | - |
 | 준비 중 | 주휴수당·퇴직금 | 준비 중 | - |
 | 준비 중 | 아기 개월수·디데이 | 준비 중 | - |
@@ -26,6 +28,7 @@
 - `salary-2027.html` — 2027 연봉 실수령액 계산기 (단일 HTML)
 - `lotto.html` — 로또 6/45 번호 생성기 (단일 HTML)
 - `energy.html` — 난방비·전기요금 계산기 (단일 HTML · 2026-12-24 요금표 기준)
+- `car-tax.html` — 2027 자동차세 연납 계산기 (단일 HTML · 현행 시행령 공제율 5% 기준, 설정값은 상단 `CONFIG`)
 
 ## 배포
 
