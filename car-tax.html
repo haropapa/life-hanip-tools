@@ -85,6 +85,7 @@
   .hero .big .approx{font-size:16px; font-weight:700; margin-right:5px; color:#cfe9ff; letter-spacing:0; vertical-align:4px;}
   .hero .annual{font-size:12.5px; color:#b9cbe6; font-weight:600; line-height:1.5;}
   .hero .annual b{color:#fff; font-weight:800;}
+  .hero .hero-note{margin:5px 0 0; font-size:11.5px; color:#ffd98a; font-weight:700; line-height:1.45;}
   .stats{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:16px;}
   .stat{background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.10); border-radius:13px; padding:9px 8px; min-width:0;}
   .stat .k{font-size:10.5px; color:#a7bcd9; font-weight:600;}
@@ -272,12 +273,14 @@
   <section class="hero" id="result-hero" aria-label="2027 자동차세 연납 예상 결과">
     <div class="eyebrow"><span id="hero-eyebrow">2027 자동차세 1월 연납 예상 납부액</span> <small id="hero-sub">2,000cc · 2026년 상반기 등록</small></div>
     <div class="big"><span class="approx">약</span><span id="hero-pay">496,208</span><span class="won">원</span></div>
-    <div class="annual">연세액 <b id="hero-annual">520,000원</b> · 예상 공제액 <b id="hero-deduct">23,792원</b></div>
+    <div class="annual" id="hero-annual-line">연세액 <b id="hero-annual">520,000원</b> · 예상 공제액 <b id="hero-deduct">23,792원</b></div>
+    <div class="annual" id="hero-period2-line" hidden>제2기분 <b id="hero-p2-base">260,000원</b> → 연납 <b id="hero-p2-pay">247,000원</b> · 공제 <b id="hero-p2-deduct">13,000원</b></div>
+    <p class="hero-note" id="period2-note" hidden>제1기분은 등록일부터 일할로 고지돼요</p>
 
     <div class="stats">
-      <div class="stat"><div class="k">연세액 (본세+교육세)</div><div class="v" id="stat-annual">520,000원</div></div>
+      <div class="stat"><div class="k" id="stat-annual-label">연세액 (본세+교육세)</div><div class="v" id="stat-annual">520,000원</div></div>
       <div class="stat"><div class="k">예상 공제액</div><div class="v" id="stat-deduct">23,792원</div></div>
-      <div class="stat"><div class="k">실효 할인율</div><div class="v" id="stat-rate">약 4.58%</div></div>
+      <div class="stat"><div class="k" id="stat-rate-label">실효 할인율</div><div class="v" id="stat-rate">약 4.58%</div></div>
     </div>
 
     <div class="bar" aria-hidden="true">
@@ -307,7 +310,7 @@
     <table class="tbl">
       <tbody>
         <tr>
-          <td><span class="lab">자동차세 본세</span><span class="rate" id="r-base-rate">2,000cc × 200원/cc</span></td>
+          <td><span class="lab" id="r-base-lab">자동차세 본세</span><span class="rate" id="r-base-rate">2,000cc × 200원/cc</span></td>
           <td class="amt" id="r-base">400,000원</td>
         </tr>
         <tr id="row-relief">
@@ -327,15 +330,15 @@
           <td class="amt" id="r-edu">120,000원</td>
         </tr>
         <tr class="total">
-          <td>연세액 (본세 + 지방교육세)</td>
+          <td id="r-total-lab">연세액 (본세 + 지방교육세)</td>
           <td class="amt" id="r-annual">520,000원</td>
         </tr>
         <tr class="sub">
-          <td>1기분 (1~6월분 · 6월 납부)</td>
+          <td id="r-p1-lab">1기분 (1~6월분 · 6월 납부)</td>
           <td class="amt" id="r-p1">260,000원</td>
         </tr>
         <tr class="sub">
-          <td style="border-top:0;padding-top:4px;">2기분 (7~12월분 · 12월 납부)</td>
+          <td id="r-p2-lab" style="border-top:0;padding-top:4px;">2기분 (7~12월분 · 12월 납부)</td>
           <td class="amt" id="r-p2" style="border-top:0;padding-top:4px;">260,000원</td>
         </tr>
       </tbody>
@@ -345,11 +348,11 @@
 
   <!-- ================= 시기별 비교 ================= -->
   <section class="card" id="compare-card" aria-label="연납 시기별 비교">
-    <h2>기수별 일반 납부 vs 연납 <small id="compare-sub">1월 연납 기준</small></h2>
+    <h2><span id="compare-title">기수별 일반 납부 vs 연납</span> <small id="compare-sub">1월 연납 기준</small></h2>
     <table class="tbl mini">
       <tbody>
         <tr>
-          <td>일반 납부 (1기분 6월 + 2기분 12월)</td>
+          <td id="cmp-normal-lab">일반 납부 (1기분 6월 + 2기분 12월)</td>
           <td class="amt" id="cmp-normal">520,000원</td>
         </tr>
         <tr>
@@ -363,14 +366,14 @@
       </tbody>
     </table>
 
-    <h2 style="margin-top:18px;">연납 신청 월별 비교 <small>공제율 5% 적용</small></h2>
+    <h2 style="margin-top:18px;">연납 신청 월별 비교 <small id="monthly-sub">공제율 5% 적용</small></h2>
     <table class="tbl mini" aria-label="연납 신청 월별 공제액과 납부액 비교">
       <thead>
         <tr>
           <th>신청 월</th>
           <th class="amt">공제액</th>
           <th class="amt">예상 납부액</th>
-          <th class="amt">실효 할인율</th>
+          <th class="amt" id="mrate-head">실효 할인율</th>
         </tr>
       </thead>
       <tbody>
@@ -523,7 +526,7 @@
       <li><b>6월</b> — 제2기분 세액 × 5% → 연세액 기준 약 2.50% (2,000cc 신차 제2기분 260,000원 → 13,000원)</li>
       <li><b>9월</b> — 제2기분 세액 × 92/184 × 5% → 연세액 기준 약 1.25% (2,000cc 신차 6,500원)</li>
       <li><b>공제 상한</b> — 연세액의 100분의 10 (지방세법 제128조③)</li>
-      <li><b>2027년 등록차</b> — 올해 등록하는 차는 등록일부터 일할로 고지돼요. 1월 연납은 신청 기간에 이미 등록된 차만 할 수 있고, 하반기 등록차는 1·3·6월 연납 대상이 아니에요(9월 연납도 등록 시점에 따라 갈림). 그래서 2027년 상반기 등록은 1·3월, 하반기 등록은 모든 달의 결과를 표시하지 않아요</li>
+      <li><b>2027년 등록차</b> — 올해 등록하는 차는 등록일부터 일할로 고지돼요. 1월 연납은 신청 기간에 이미 등록된 차만 할 수 있고, 하반기 등록차는 1·3·6월 연납 대상이 아니에요(9월 연납도 등록 시점에 따라 갈림). 그래서 2027년 상반기 등록은 1·3월, 하반기 등록은 모든 달의 결과를 표시하지 않아요. 2027년 상반기 등록차의 6월·9월 결과는 제1기분 일할 과세를 빼고 <b>제2기분(7~12월분) 세액 기준</b>으로 보여줘요</li>
       <li><b>2027년 1월 기간</b> — 1월 16일(토)~1월 31일(일), 31일이 일요일이라 기한 특례(지방세기본법 제24조)로 2월 1일(월)까지</li>
       <li><b>원 단위 처리</b> — 공제액·기분 세액은 원 단위 반올림으로 계산(실제 고지서와 ±수 원 차이 가능)</li>
     </ul>
@@ -570,6 +573,7 @@
    [연납 대상 — 2027년(올해) 등록차]
    · 올해 등록하는 차는 등록일부터 일할 고지 → 상반기 등록은 1·3월, 하반기 등록은 모든 달의 연납 결과를 표시하지 않음
    · 2027년 상반기 등록차는 6·9월(제2기분) 연납만 계산
+   · 2027년 상반기 등록차 + 6·9월은 제1기분이 등록일부터 일할 과세라 제2기분 세액 기준(displayBase·displayPayment·displayRate)으로 표시
    [일정 — 2027년]
    · 1월: 1/16(토)~1/31(일), 31일이 일요일이라 지방세기본법 제24조로 2/1(월)까지 연장 예상
    ===================================================================== */
@@ -665,6 +669,20 @@ function ctDeduction(annual, month) {
   return ctDeductionFor(annual, annual / 2, month);
 }
 
+/* 제2기분 기준 표시 여부 — 2027년 상반기 등록차의 6·9월 연납
+   제1기분(1~6월분)은 등록일부터 일할 과세라 연세액을 확정할 수 없고,
+   6·9월 연납 공제는 제2기분(7~12월분) 세액에만 붙으므로 제2기분 세액만 보여줌 */
+function ctPeriod2Basis(regYear, half, month) {
+  return regYear === CONFIG.TAX_YEAR && half === 'h1' && (month === 6 || month === 9);
+}
+
+/* 제2기분 기준 이론 공제율(제2기분 세액 대비) — 세액이 0일 때 표시용 */
+function ctPeriod2NominalRate(month) {
+  var f = CONFIG.PERIOD2_FRACTION[month];
+  if (!f) return 0;
+  return f.num / f.den * CONFIG.DEDUCTION_RATE;
+}
+
 /* 연납 대상 여부
    · 과세연도(2027) 이전 등록차: 1·3·6·9월 모두 대상
    · 2027년 상반기(1~6월) 등록: 1월 연납은 신청 기간에 이미 등록된 차만 가능하고,
@@ -730,6 +748,13 @@ function calcCarTax(input) {
   var payment = annual - deduction;
   var effRate = (annual > 0) ? (deduction / annual) : ctNominalRate(month);
 
+  /* 표시용 기준: 2027년 상반기 등록차의 6·9월은 제2기분 세액 기준 */
+  var period2Basis = ctPeriod2Basis(regYear, half, month);
+  var displayBase = period2Basis ? period2Total : annual;
+  var displayPayment = displayBase - deduction;
+  var displayRate = (displayBase > 0) ? (deduction / displayBase)
+    : (period2Basis ? ctPeriod2NominalRate(month) : ctNominalRate(month));
+
   return {
     kind: kind, cc: cc, baseRate: baseRate, regYear: regYear, half: half, month: month,
     ages: ages, relief1: relief1, relief2: relief2,
@@ -738,7 +763,8 @@ function calcCarTax(input) {
     baseAnnual: baseAnnual, baseTax: baseTax, eduTax: eduTax, reliefAmount: reliefAmount,
     annual: annual, period1Total: period1Total, period2Total: period2Total,
     eligible: elig.eligible, eligibilityCode: elig.code,
-    days: days, deductionBase: deductionBase, deduction: deduction, payment: payment, effRate: effRate
+    days: days, deductionBase: deductionBase, deduction: deduction, payment: payment, effRate: effRate,
+    period2Basis: period2Basis, displayBase: displayBase, displayPayment: displayPayment, displayRate: displayRate
   };
 }
 /* ===== CALC-CORE-END ===== */
@@ -806,23 +832,35 @@ function calcCarTax(input) {
     var r = calcCarTax(state);
     var P = CONFIG.PERIODS[r.month];
     var isEv = (r.kind === 'ev');
+    var p2 = r.period2Basis;
     var ageText = isEv ? '' : (r.half === 'h1'
       ? (r.regYear + '년 상반기 등록 → 차령 ' + ageDisplay(r.ages.age1) + ' · ' + reliefWord(r.ages.age1))
       : (r.regYear + '년 하반기 등록 → 제1기분 ' + ageDisplay(r.ages.age1) + '(' + reliefWord(r.ages.age1) + ') · 제2기분 ' + ageDisplay(r.ages.age2) + '(' + reliefWord(r.ages.age2) + ')'));
 
     /* --- 히어로 --- */
-    $('hero-eyebrow').textContent = CONFIG.TAX_YEAR + ' 자동차세 ' + P.label + ' 연납 예상 납부액';
+    $('hero-eyebrow').textContent = CONFIG.TAX_YEAR + ' 자동차세 ' + P.label + ' 연납 예상 납부액' + (p2 ? ' (제2기분)' : '');
     $('hero-sub').textContent = isEv
       ? '전기·수소차 · 연 130,000원 고정'
       : (fmt(r.cc) + 'cc · ' + r.regYear + '년 ' + (r.half === 'h1' ? '상반기' : '하반기') + ' 등록');
-    $('hero-pay').textContent = fmt(r.payment);
-    $('hero-annual').textContent = fmt(r.annual) + '원';
-    $('hero-deduct').textContent = fmt(r.deduction) + '원';
-    $('stat-annual').textContent = fmt(r.annual) + '원';
+    $('hero-pay').textContent = fmt(r.displayPayment);
+    $('hero-annual-line').hidden = p2;
+    $('hero-period2-line').hidden = !p2;
+    $('period2-note').hidden = !p2;
+    if (p2) {
+      $('hero-p2-base').textContent = fmt(r.period2Total) + '원';
+      $('hero-p2-pay').textContent = fmt(r.displayPayment) + '원';
+      $('hero-p2-deduct').textContent = fmt(r.deduction) + '원';
+    } else {
+      $('hero-annual').textContent = fmt(r.annual) + '원';
+      $('hero-deduct').textContent = fmt(r.deduction) + '원';
+    }
+    $('stat-annual-label').textContent = p2 ? '제2기분 세액 (본세+교육세)' : '연세액 (본세+교육세)';
+    $('stat-annual').textContent = fmt(r.displayBase) + '원';
     $('stat-deduct').textContent = fmt(r.deduction) + '원';
-    $('stat-rate').textContent = '약 ' + fmtPct(r.effRate) + '%';
+    $('stat-rate-label').textContent = p2 ? '제2기분 대비 할인율' : '실효 할인율';
+    $('stat-rate').textContent = '약 ' + fmtPct(r.displayRate) + '%';
 
-    var payPct = r.annual > 0 ? (r.payment / r.annual * 100) : 100;
+    var payPct = r.displayBase > 0 ? (r.displayPayment / r.displayBase * 100) : 100;
     var dedPct = 100 - payPct;
     $('bar-pay').style.width = payPct.toFixed(1) + '%';
     $('bar-deduct').style.width = dedPct.toFixed(1) + '%';
@@ -830,67 +868,115 @@ function calcCarTax(input) {
     $('leg-deduct').textContent = dedPct.toFixed(1) + '%';
 
     /* --- 연세액 내역 --- */
-    $('receipt-sub').textContent = (isEv ? '전기·수소차' : '비영업용 승용차') + ' · ' + CONFIG.TAX_YEAR + '년 기준';
-    if (isEv) {
-      $('r-base-rate').textContent = '전기·수소차 · 본세 100,000원 고정';
-      $('r-base').textContent = fmt(r.baseAnnual) + '원';
-      $('row-relief').hidden = false;
-      $('row-relief').className = 'zero';
-      $('r-relief-rate').textContent = '전기·수소차는 차령 경감 없음';
-      $('r-relief').textContent = '0원';
+    $('receipt-sub').textContent = (isEv ? '전기·수소차' : '비영업용 승용차') + ' · ' + CONFIG.TAX_YEAR + '년 기준' + (p2 ? ' · 제2기분' : '');
+    if (p2) {
+      /* 2027년 상반기 등록차 + 6·9월: 제1기분은 등록일부터 일할 과세라 제2기분 세액만 분해해서 보여줌 */
+      $('r-base-lab').textContent = '자동차세 본세 (제2기분)';
+      $('r-total-lab').textContent = '제2기분 세액 (본세 + 지방교육세)';
+      $('r-p1-lab').textContent = '제1기분 (1~6월분)';
+      $('r-p2-lab').textContent = '제2기분 (7~12월분 · 12월 납부)';
+      if (isEv) {
+        $('r-base-rate').textContent = '전기·수소차 · 제2기분 본세 50,000원 고정';
+        $('r-base').textContent = fmt(r.period2Base) + '원';
+        $('row-relief').hidden = false;
+        $('row-relief').className = 'zero';
+        $('r-relief-rate').textContent = '전기·수소차는 차령 경감 없음';
+        $('r-relief').textContent = '0원';
+      } else {
+        $('r-base-rate').textContent = fmt(r.cc) + 'cc × ' + r.baseRate + '원/cc × 1/2 (제2기분)';
+        $('r-base').textContent = fmt(r.period2Base) + '원';
+        var relP2 = r.period2Base - r.period2;
+        $('row-relief').hidden = false;
+        $('row-relief').className = relP2 > 0 ? '' : 'zero';
+        $('r-relief-rate').textContent = r.regYear + '년 상반기 등록 · ' + ageDisplay(r.ages.age2) + ' · ' + reliefWord(r.ages.age2);
+        $('r-relief').textContent = (relP2 > 0 ? '-' : '') + fmt(relP2) + '원';
+      }
       $('row-relief1').hidden = true;
       $('row-relief2').hidden = true;
+      $('r-edu').textContent = fmt(r.edu2) + '원';
+      $('r-annual').textContent = fmt(r.period2Total) + '원';
+      $('r-p1').textContent = '일할 고지';
+      $('r-p2').textContent = fmt(r.period2Total) + '원';
     } else {
-      $('r-base-rate').textContent = fmt(r.cc) + 'cc × ' + r.baseRate + '원/cc';
-      $('r-base').textContent = fmt(r.baseAnnual) + '원';
-      if (r.half === 'h1') {
+      $('r-base-lab').textContent = '자동차세 본세';
+      $('r-total-lab').textContent = '연세액 (본세 + 지방교육세)';
+      $('r-p1-lab').textContent = '1기분 (1~6월분 · 6월 납부)';
+      $('r-p2-lab').textContent = '2기분 (7~12월분 · 12월 납부)';
+      if (isEv) {
+        $('r-base-rate').textContent = '전기·수소차 · 본세 100,000원 고정';
+        $('r-base').textContent = fmt(r.baseAnnual) + '원';
         $('row-relief').hidden = false;
-        $('row-relief').className = r.reliefAmount > 0 ? '' : 'zero';
-        $('r-relief-rate').textContent = r.regYear + '년 상반기 등록 · ' + ageDisplay(r.ages.age1) + ' · ' + reliefWord(r.ages.age1);
-        $('r-relief').textContent = (r.reliefAmount > 0 ? '-' : '') + fmt(r.reliefAmount) + '원';
+        $('row-relief').className = 'zero';
+        $('r-relief-rate').textContent = '전기·수소차는 차령 경감 없음';
+        $('r-relief').textContent = '0원';
         $('row-relief1').hidden = true;
         $('row-relief2').hidden = true;
       } else {
-        $('row-relief').hidden = true;
-        $('row-relief1').hidden = false;
-        $('row-relief2').hidden = false;
-        var rel1 = r.period1Base - r.period1;
-        var rel2 = r.period2Base - r.period2;
-        $('row-relief1').className = rel1 > 0 ? '' : 'zero';
-        $('row-relief2').className = rel2 > 0 ? '' : 'zero';
-        $('r-relief1-rate').textContent = r.regYear + '년 하반기 등록 · 제1기분 ' + ageDisplay(r.ages.age1) + ' · ' + reliefWord(r.ages.age1);
-        $('r-relief1').textContent = (rel1 > 0 ? '-' : '') + fmt(rel1) + '원';
-        $('r-relief2-rate').textContent = r.regYear + '년 하반기 등록 · 제2기분 ' + ageDisplay(r.ages.age2) + ' · ' + reliefWord(r.ages.age2);
-        $('r-relief2').textContent = (rel2 > 0 ? '-' : '') + fmt(rel2) + '원';
+        $('r-base-rate').textContent = fmt(r.cc) + 'cc × ' + r.baseRate + '원/cc';
+        $('r-base').textContent = fmt(r.baseAnnual) + '원';
+        if (r.half === 'h1') {
+          $('row-relief').hidden = false;
+          $('row-relief').className = r.reliefAmount > 0 ? '' : 'zero';
+          $('r-relief-rate').textContent = r.regYear + '년 상반기 등록 · ' + ageDisplay(r.ages.age1) + ' · ' + reliefWord(r.ages.age1);
+          $('r-relief').textContent = (r.reliefAmount > 0 ? '-' : '') + fmt(r.reliefAmount) + '원';
+          $('row-relief1').hidden = true;
+          $('row-relief2').hidden = true;
+        } else {
+          $('row-relief').hidden = true;
+          $('row-relief1').hidden = false;
+          $('row-relief2').hidden = false;
+          var rel1 = r.period1Base - r.period1;
+          var rel2 = r.period2Base - r.period2;
+          $('row-relief1').className = rel1 > 0 ? '' : 'zero';
+          $('row-relief2').className = rel2 > 0 ? '' : 'zero';
+          $('r-relief1-rate').textContent = r.regYear + '년 하반기 등록 · 제1기분 ' + ageDisplay(r.ages.age1) + ' · ' + reliefWord(r.ages.age1);
+          $('r-relief1').textContent = (rel1 > 0 ? '-' : '') + fmt(rel1) + '원';
+          $('r-relief2-rate').textContent = r.regYear + '년 하반기 등록 · 제2기분 ' + ageDisplay(r.ages.age2) + ' · ' + reliefWord(r.ages.age2);
+          $('r-relief2').textContent = (rel2 > 0 ? '-' : '') + fmt(rel2) + '원';
+        }
       }
+      $('r-edu').textContent = fmt(r.eduTax) + '원';
+      $('r-annual').textContent = fmt(r.annual) + '원';
+      $('r-p1').textContent = fmt(r.period1Total) + '원';
+      $('r-p2').textContent = fmt(r.period2Total) + '원';
     }
-    $('r-edu').textContent = fmt(r.eduTax) + '원';
-    $('r-annual').textContent = fmt(r.annual) + '원';
-    $('r-p1').textContent = fmt(r.period1Total) + '원';
-    $('r-p2').textContent = fmt(r.period2Total) + '원';
 
     /* --- 비교 --- */
-    $('compare-sub').textContent = P.label + ' 연납 기준';
-    $('cmp-normal').textContent = fmt(r.annual) + '원';
-    $('cmp-prepay').textContent = fmt(r.payment) + '원';
+    $('compare-title').textContent = p2 ? '제2기분 일반 납부 vs 연납' : '기수별 일반 납부 vs 연납';
+    $('compare-sub').textContent = P.label + ' 연납 기준' + (p2 ? ' · 제2기분' : '');
+    $('cmp-normal-lab').textContent = p2 ? '일반 납부 (제2기분 · 12월)' : '일반 납부 (1기분 6월 + 2기분 12월)';
+    $('cmp-normal').textContent = fmt(r.displayBase) + '원';
+    $('cmp-prepay').textContent = fmt(r.displayPayment) + '원';
     $('cmp-save').textContent = fmt(r.deduction) + '원';
+    $('monthly-sub').textContent = p2 ? '제2기분 기준 · 공제율 5% 적용' : '공제율 5% 적용';
+    $('mrate-head').textContent = p2 ? '제2기분 대비' : '실효 할인율';
 
     var months = [1, 3, 6, 9];
     var dedByMonth = {};
     for (var i = 0; i < months.length; i++) {
       var m = months[i];
+      if (p2 && !(m === 6 || m === 9)) {
+        $('mrow-' + m).hidden = true;
+        continue;
+      }
       var d = ctDeductionFor(r.annual, r.period2Total, m);
-      var p = r.annual - d;
-      var er = r.annual > 0 ? (d / r.annual) : ctNominalRate(m);
+      var baseM = p2 ? r.period2Total : r.annual;
+      var p = baseM - d;
+      var er = baseM > 0 ? (d / baseM) : (p2 ? ctPeriod2NominalRate(m) : ctNominalRate(m));
       dedByMonth[m] = d;
+      $('mrow-' + m).hidden = false;
       $('mded-' + m).textContent = fmt(d) + '원';
       $('mpay-' + m).textContent = fmt(p) + '원';
       $('mrate-' + m).textContent = '약 ' + fmtPct(er) + '%';
       $('mrow-' + m).className = (m === r.month) ? 'cur' : '';
     }
-    var ratio = dedByMonth[9] > 0 ? (dedByMonth[1] / dedByMonth[9]) : 0;
-    $('compare-note').textContent = '1월 연납 공제액(' + fmt(dedByMonth[1]) + '원)은 9월 연납(' + fmt(dedByMonth[9]) + '원)의 약 '
-      + (Math.round(ratio * 10) / 10).toLocaleString('ko-KR') + '배예요. 1월이 가장 유리해요.';
+    if (p2) {
+      $('compare-note').textContent = '2027년 상반기 등록차는 6월·9월(제2기분) 연납만 대상이에요. 6월 공제액(' + fmt(dedByMonth[6]) + '원)이 9월 연납(' + fmt(dedByMonth[9]) + '원)보다 커요.';
+    } else {
+      var ratio = dedByMonth[9] > 0 ? (dedByMonth[1] / dedByMonth[9]) : 0;
+      $('compare-note').textContent = '1월 연납 공제액(' + fmt(dedByMonth[1]) + '원)은 9월 연납(' + fmt(dedByMonth[9]) + '원)의 약 '
+        + (Math.round(ratio * 10) / 10).toLocaleString('ko-KR') + '배예요. 1월이 가장 유리해요.';
+    }
 
     $('month-schedule-note').textContent = P.schedule + (r.month === 1 ? '' : ' · 공제 대상: ' + P.target);
 
@@ -1047,6 +1133,21 @@ function calcCarTax(input) {
     }
     var lines = [];
     lines.push('[2027 자동차세 연납 계산 결과]');
+    if (r.period2Basis) {
+      /* 2027년 상반기 등록차 + 6·9월: 제2기분 세액 기준으로 복사 */
+      if (isEv) {
+        lines.push('차량: 전기차·수소차 (연 130,000원 고정)');
+      } else {
+        lines.push('차량: 비영업용 승용차 ' + fmt(r.cc) + 'cc · ' + r.regYear + '년 상반기 등록');
+        lines.push('차령: ' + ageDisplay(r.ages.age2) + ' · ' + reliefWord(r.ages.age2) + ' (제2기분 기준)');
+      }
+      lines.push('제2기분 세액: ' + fmt(r.period2Total) + '원 (자동차세 ' + fmt(r.period2) + '원 + 지방교육세 ' + fmt(r.edu2) + '원)');
+      lines.push(P.label + ' 연납: 제2기분 ' + fmt(r.period2Total) + '원 → 공제 ' + fmt(r.deduction) + '원 → 예상 납부 ' + fmt(r.displayPayment) + '원 (제2기분 대비 약 ' + fmtPct(r.displayRate) + '%)');
+      lines.push('제1기분은 등록일부터 일할로 고지돼요. 2027년 상반기 등록차는 6월·9월(제2기분) 연납만 대상이에요.');
+      lines.push('공제율 5%(1월 실제 약 4.58%) · 제2기분 일반 납부 ' + fmt(r.period2Total) + '원 대비 ' + fmt(r.deduction) + '원 절감');
+      lines.push('※ 지자체 조례·감면 차량·단수 처리에 따라 실제 고지액과 다를 수 있습니다. 최종 납부 금액은 위택스(wetax.go.kr) 고지서를 확인해 주세요.');
+      return lines.join('\n');
+    }
     if (isEv) {
       lines.push('차량: 전기차·수소차 (연 130,000원 고정)');
     } else {
