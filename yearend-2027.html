@@ -274,7 +274,7 @@ footer{text-align:center;font-size:12px;color:var(--sub);padding:10px 14px 34px}
     <div class="kv">
       <div>결정세액 (소득세)</div><div id="rTax">0원</div>
       <div>이미 낸 소득세</div><div id="rPaid">-</div>
-      <div>지방소득세 차이 (10%)</div><div id="rLocal">-</div>
+      <div id="rLocalLab">지방소득세 차이 (10%)</div><div id="rLocal">-</div>
       <div>적용 방식</div><div id="rMode">-</div>
     </div>
     <div class="bar"><span id="barTax" style="background:#ffb020"></span><span id="barCredit" style="background:#6ff0b4"></span></div>
@@ -551,11 +551,13 @@ function render(r){
     else { $('rLabel').textContent='예상 추가 납부액 (소득세)'; big.textContent=won(-diff); big.classList.add('bad');
       $('rSmall').textContent='지방소득세까지 합치면 약 '+won(-(diff+localDiff))+' 더 내요.'; }
     $('rPaid').textContent=won(r.paid);
-    $('rLocal').textContent=(localDiff>=0?'+':'')+won(localDiff);
+    if(diff>0 && localDiff>0){ $('rLocalLab').textContent='돌려받는 지방소득세 (10%)'; $('rLocal').textContent='+'+won(localDiff); }
+    else if(diff<0 && localDiff<0){ $('rLocalLab').textContent='추가 납부 지방소득세 (10%)'; $('rLocal').textContent='+'+won(-localDiff); }
+    else { $('rLocalLab').textContent='지방소득세 차이 (10%)'; $('rLocal').textContent=won(Math.abs(localDiff)); }
   } else {
     $('rLabel').textContent='예상 결정세액 (소득세)'; big.textContent=won(S.final);
     $('rSmall').textContent='이미 낸 소득세를 넣으면 환급액을 계산해 드려요.';
-    $('rPaid').textContent='-'; $('rLocal').textContent='-';
+    $('rPaid').textContent='-'; $('rLocalLab').textContent='지방소득세 차이 (10%)'; $('rLocal').textContent='-';
   }
   $('rTax').textContent=won(S.final);
   $('rMode').textContent=S.itemized?'항목별 공제':'표준세액공제';
