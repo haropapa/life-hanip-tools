@@ -9,6 +9,7 @@
 - 라이브(3호 계산기): <https://haropapa.github.io/life-hanip-tools/energy.html>
 - 라이브(4호 계산기): <https://haropapa.github.io/life-hanip-tools/car-tax.html>
 - 라이브(5호 계산기): <https://haropapa.github.io/life-hanip-tools/yearend-2027.html>
+- 라이브(6호 계산기): <https://haropapa.github.io/life-hanip-tools/parental-leave-2027.html>
 
 ## 계산기 목록
 
@@ -19,6 +20,7 @@
 | 3호 | 난방비·전기요금 계산기 (한전 주택용·서울 도시가스) | 오픈 | [`energy.html`](./energy.html) |
 | 4호 | 2027 자동차세 연납 계산기 | 오픈 | [`car-tax.html`](./car-tax.html) |
 | 5호 | 2027 연말정산 간이 환급·공제 계산기 (2026년 귀속) | 오픈 | [`yearend-2027.html`](./yearend-2027.html) |
+| 6호 | 2027 육아휴직 급여 계산기 (일반·6+6·한부모) | 오픈 | [`parental-leave-2027.html`](./parental-leave-2027.html) |
 | 준비 중 | 부모급여·아동수당 | 준비 중 | - |
 | 준비 중 | 주휴수당·퇴직금 | 준비 중 | - |
 | 준비 중 | 아기 개월수·디데이 | 준비 중 | - |
@@ -32,6 +34,7 @@
 - `energy.html` — 난방비·전기요금 계산기 (단일 HTML · 2026-12-24 요금표 기준)
 - `car-tax.html` — 2027 자동차세 연납 계산기 (단일 HTML · 현행 시행령 공제율 5% 기준, 설정값은 상단 `CONFIG`)
 - `yearend-2027.html` — 2027 연말정산 간이 환급·공제 계산기 (단일 HTML · 2026년 귀속 세법 기준)
+- `parental-leave-2027.html` — 2027 육아휴직 급여 계산기 (단일 HTML · 2026-12-30 확인 현행 기준, 일반·6+6·한부모)
 
 ## 배포
 

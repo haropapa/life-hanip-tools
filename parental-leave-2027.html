@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>2027 육아휴직 급여 계산기 | 생활한입</title>
+<meta name="description" content="월 통상임금과 휴직 개월 수를 넣으면 육아휴직 급여를 달마다 계산해 드려요. 일반, 6+6 부모육아휴직제, 한부모 특례까지.">
+<style>
+:root{--navy:#0f1f3d;--navy2:#1c3160;--amber:#ffb020;--ink:#17213a;--sub:#5a6683;--line:#e1e6f0;--bg:#f4f6fb;--field:#fafbfe}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+header{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:24px 16px 40px}
+header .in,main,footer{max-width:612px;margin:0 auto}
+header a{color:#cfd8ec;text-decoration:none;font-size:14px}
+h1{font-size:28px;line-height:1.3;margin:8px 0 6px}
+h1 em{font-style:normal;color:var(--amber)}
+header p{margin:0 0 12px;font-size:15px;color:#e4e9f5}
+.pill{display:inline-block;font-size:13px;border:1px solid #6b7ba3;background:#ffffff1f;border-radius:20px;padding:4px 11px}
+main{padding:0 12px;margin-top:-18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 16px;margin-bottom:14px}
+h2{font-size:18px;margin:0 0 6px}
+h2 b{display:inline-grid;place-items:center;width:23px;height:23px;border-radius:50%;background:var(--navy);color:#fff;font-size:13px;margin-right:6px}
+.hint{font-size:13px;color:var(--sub);margin:6px 0 0}
+label.t{display:block;font-weight:700;font-size:15px;margin:16px 0 6px}
+.f{display:flex;align-items:center;border:1px solid var(--line);background:var(--field);border-radius:12px;padding:0 12px}
+.f:focus-within{outline:2px solid var(--navy2)}
+.f input,.f select{flex:1;min-width:0;width:100%;border:0;background:none;font:inherit;font-size:17px;padding:10px 0;color:inherit;outline:0}
+.f span{color:var(--sub);font-size:14px}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chips button{border:1px solid var(--line);background:#fff;border-radius:20px;padding:7px 12px;font:inherit;font-size:14px;color:var(--navy2);cursor:pointer}
+.m{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:8px;cursor:pointer}
+.m:has(input:checked){border-color:var(--navy2);background:#eef2fb}
+.m input,.ck input{width:18px;height:18px;margin:3px 0 0;flex:none;accent-color:var(--navy2)}
+.m strong{display:block;font-size:15px}.m small{color:var(--sub);font-size:13px;display:block}
+.ck{display:flex;gap:9px;font-size:15px;margin-top:14px;cursor:pointer}
+.go{width:100%;border:0;border-radius:14px;background:var(--amber);color:#2b1c00;font:inherit;font-size:18px;font-weight:800;padding:15px;margin-bottom:14px;cursor:pointer}
+.res{background:var(--navy);color:#fff;border-color:var(--navy)}
+.big{font-size:36px;font-weight:800;line-height:1.25;color:var(--amber);font-variant-numeric:tabular-nums}
+.res .hint{color:#cfd8ec}
+.err{background:#fff1f0;border:1px solid #f3b8b3;color:#8e1f16;border-radius:12px;padding:12px;margin-bottom:14px;font-size:15px}
+.warn{background:#fff8e6;border:1px solid #f2d58d;border-radius:12px;padding:12px;font-size:14px;margin-bottom:14px}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:9px 4px;border-bottom:1px solid var(--line);text-align:right}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--sub);font-weight:600}
+tr.sum td{font-weight:800;border-bottom:0}
+.btn{border:1px solid #6b7ba3;background:none;color:#fff;border-radius:10px;padding:9px 14px;font:inherit;font-size:14px;margin-top:12px;cursor:pointer}
+.links{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.links a{border:1px solid var(--line);border-radius:12px;padding:11px;text-decoration:none;color:var(--ink);font-weight:700;font-size:14px}
+.links small{display:block;font-weight:400;color:var(--sub)}
+.card a{color:var(--navy2)}
+ul{padding-left:18px;margin:8px 0;font-size:14px}
+footer{text-align:center;font-size:13px;color:var(--sub);padding:10px 16px 36px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><div class="in">
+<a href="./index.html">생활한입 · 생활 계산기 6호</a>
+<h1>2027 육아휴직 <em>급여 계산기</em></h1>
+<p>월 통상임금과 휴직 개월 수를 넣으면 달마다 얼마를 받는지 계산해 드려요.</p>
+<span class="pill">2026년 12월 30일 확인한 현행 기준 · 고용보험 가입 근로자용</span>
+</div></header>
+<main>
+<form id="form" novalidate>
+<section class="card">
+<h2><b>1</b>어떤 육아휴직인가요?</h2>
+<label class="m"><input type="radio" name="mode" value="n" checked><span><strong>일반 육아휴직</strong><small>아래 두 경우가 아니면 이걸 고르세요.</small></span></label>
+<label class="m"><input type="radio" name="mode" value="p"><span><strong>6+6 부모육아휴직제</strong><small>아이가 태어난 뒤 18개월 안에 부모가 모두 휴직할 때. 동시에 써도, 번갈아 써도 돼요.</small></span></label>
+<label class="m"><input type="radio" name="mode" value="s"><span><strong>한부모 근로자</strong><small>한부모가족지원법의 모 또는 부에 해당할 때. 첫 3개월 상한이 300만 원이에요.</small></span></label>
+</section>
+<section class="card">
+<h2><b>2</b>내 통상임금과 휴직 기간</h2>
+<label class="t" for="w1">월 통상임금 (세전)</label>
+<div class="f"><input id="w1" inputmode="numeric" autocomplete="off" placeholder="예: 3,000,000"><span>원</span></div>
+<div class="chips"><button type="button" data-v="2000000">200만</button><button type="button" data-v="2500000">250만</button><button type="button" data-v="3000000">300만</button><button type="button" data-v="4000000">400만</button></div>
+<p class="hint">휴직 시작일 기준이에요. 세후 월급이나 연봉÷12와 다를 수 있으니 회사 인사담당자에게 확인하면 정확해요.</p>
+<div class="g">
+<div><label class="t" for="m1">이번에 쓸 기간</label><div class="f"><select id="m1"></select></div></div>
+<div><label class="t" for="p1">이 아이로 이미 쓴 기간</label><div class="f"><select id="p1"></select></div></div>
+</div>
+<p class="hint">나눠 쓰는 경우 이미 쓴 개월 다음 달부터 이어서 계산해요.</p>
+<label class="ck" id="extBox"><input type="checkbox" id="ext"><span id="extText"></span></label>
+</section>
+<section class="card" id="sp" hidden>
+<h2><b>3</b>배우자</h2>
+<label class="t" for="w2">배우자 월 통상임금 (세전)</label>
+<div class="f"><input id="w2" inputmode="numeric" autocomplete="off" placeholder="예: 3,000,000"><span>원</span></div>
+<label class="t" for="m2">배우자가 쓰는 전체 기간</label>
+<div class="f"><select id="m2"></select></div>
+<p class="hint">두 사람이 모두 쓴 개월 수까지만 높은 상한이 적용돼요. 배우자가 3개월만 쓰면 특례도 3개월째까지예요.</p>
+</section>
+<div class="err" id="err" role="alert" hidden></div>
+<button class="go" type="submit">육아휴직 급여 계산하기</button>
+</form>
+<div id="out" aria-live="polite" hidden>
+<section class="card res">
+<div id="rl"></div><div class="big" id="rt"></div><p class="hint" id="rs"></p>
+<button class="btn" type="button" id="copy">결과 복사</button>
+</section>
+<div class="warn" id="warn" hidden></div>
+<section class="card" id="tabs"></section>
+</div>
+<section class="card">
+<h2>이 계산기가 쓰는 기준</h2>
+<table>
+<tr><th>기간</th><th>지급률</th><th>월 상한</th></tr>
+<tr><td>1~3개월</td><td>100%</td><td>250만 원</td></tr>
+<tr><td>4~6개월</td><td>100%</td><td>200만 원</td></tr>
+<tr><td>7개월부터</td><td>80%</td><td>160만 원</td></tr>
+<tr><td>6+6 (1~6개월)</td><td>100%</td><td>250·250·300·350·400·450만 원</td></tr>
+<tr><td>한부모 1~3개월</td><td>100%</td><td>300만 원</td></tr>
+</table>
+<p class="hint">하한은 모든 구간 월 70만 원이에요. 2027년에 상한이 바뀐다는 확정 발표는 2026년 12월 30일까지 찾지 못했어요. 바뀌면 결과도 달라져요.</p>
+<h2 style="margin-top:20px">계산에 안 들어간 것</h2>
+<ul>
+<li>한 달이 안 되는 기간의 일할 계산, 법정 단기 육아휴직</li>
+<li>휴직 중 회사가 준 돈이나 취업·퇴사로 급여가 깎이는 경우</li>
+<li>6+6에서 먼저 쉰 사람이 나중에 받는 차액의 지급 시점 (금액은 합쳐서 보여 드려요)</li>
+<li>공무원·교사 등 별도 제도를 적용받는 경우</li>
+</ul>
+<h2 style="margin-top:20px">받을 수 있는 조건</h2>
+<ul>
+<li>육아휴직을 30일 이상 받고, 휴직 전 고용보험 피보험 단위기간이 합쳐서 180일 이상</li>
+<li>휴직 시작 후 1개월부터 끝난 뒤 12개월 안에 고용24나 고용센터에 신청</li>
+</ul>
+<p class="hint">근거: <a href="https://www.law.go.kr/법령/고용보험법시행령" target="_blank" rel="noopener">고용보험법 시행령 제95조·제95조의3</a>, <a href="https://www.work24.go.kr" target="_blank" rel="noopener">고용24</a></p>
+</section>
+<section class="card">
+<h2>꼭 읽어 주세요</h2>
+<p class="hint" style="font-size:14px">참고용 예상치예요. 받을 자격이 있는지 판정하거나 지급을 보장하지 않아요. 실제 금액은 고용센터 심사로 정해지니, 정확한 내용은 고용노동부 상담센터 1350이나 고용24에서 확인해 주세요. 입력한 값은 이 화면에서만 계산되고 어디에도 저장하거나 보내지 않아요.</p>
+</section>
+<section class="card">
+<h2>다른 생활 계산기</h2>
+<div class="links">
+<a href="./salary-2027.html">2027 연봉 실수령액<small>4대보험·세금 빼고 월급</small></a>
+<a href="./yearend-2027.html">2027 연말정산 환급<small>예상 환급액 미리 보기</small></a>
+<a href="./car-tax.html">2027 자동차세 연납<small>1월 연납 공제액</small></a>
+<a href="./energy.html">난방비·전기요금<small>이번 달 공과금 예상</small></a>
+<a href="./index.html">계산기 전체 보기<small>생활한입 계산기 모음</small></a>
+<a href="https://blog.naver.com/life_hanip">생활한입 블로그<small>생활 정보 더 보기</small></a>
+</div>
+</section>
+</main>
+<footer>생활한입 · 생활 계산기 6호 · 2027 육아휴직 급여 계산기<br>© 2026 생활한입</footer>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},MAN=10000,PCAP=[250,250,300,350,400,450];
+// k: 같은 자녀 누적 개월(1부터), common: 부모가 모두 쓴 개월 수(최대 6)
+function pay(w,k,mode,common){
+  var rate=k<=6?1:.8,cap=k<=3?250:k<=6?200:160,sp=false;
+  if(mode==='s'&&k<=3){cap=300;sp=true}
+  if(mode==='p'&&k<=common){cap=PCAP[k-1];sp=true}
+  return {k:k,rate:rate,cap:cap,sp:sp,amt:Math.max(70*MAN,Math.min(Math.round(w*rate),cap*MAN))};
+}
+function run(w,months,prior,mode,common){
+  var r=[],t=0;for(var k=prior+1;k<=prior+months;k++){var x=pay(w,k,mode,common);t+=x.amt;r.push(x)}
+  return {rows:r,total:t};
+}
+window.__calc=run;
+function opts(el,a,b,d,z){for(var i=a;i<=b;i++){var o=new Option(i===0?z:i+'개월',i);if(i===d)o.selected=true;el.add(o)}}
+opts($('m1'),1,18,12);opts($('p1'),0,17,0,'없음');opts($('m2'),1,18,6);
+var num=function(e){return Number(e.value.replace(/\D/g,''))||0},won=function(n){return n.toLocaleString('ko-KR')+'원'};
+['w1','w2'].forEach(function(i){$(i).addEventListener('input',function(){var n=num(this);this.value=n?n.toLocaleString('ko-KR'):'';stale()})});
+var mode=function(){return document.querySelector('[name=mode]:checked').value};
+function sync(){
+  var m=mode();$('sp').hidden=m!=='p';$('extBox').hidden=m==='s';
+  $('extText').textContent=m==='p'?'중증 장애아동의 부모예요 (12개월 넘게 쓸 때만 체크)':'부모가 각각 3개월 이상 쓰거나, 중증 장애아동의 부모예요 (12개월 넘게 쓸 때만 체크)';
+}
+function stale(){$('out').hidden=true}
+$('form').addEventListener('change',function(){sync();stale()});
+document.querySelectorAll('.chips button').forEach(function(b){b.onclick=function(){$('w1').value=Number(b.dataset.v).toLocaleString('ko-KR');stale()}});
+function table(title,r){
+  return '<h2>'+title+'</h2><table><tr><th>개월</th><th>적용 기준</th><th>예상 급여</th></tr>'+r.rows.map(function(x){
+    return '<tr><td>'+x.k+'개월째</td><td>'+(x.rate*100)+'% · 상한 '+x.cap+'만'+(x.sp?' (특례)':'')+'</td><td>'+won(x.amt)+'</td></tr>'}).join('')+
+    '<tr class="sum"><td>합계</td><td></td><td>'+won(r.total)+'</td></tr></table>';
+}
+var text='';
+$('form').addEventListener('submit',function(e){
+  e.preventDefault();
+  var m=mode(),w=num($('w1')),n=+$('m1').value,p=+$('p1').value,w2=num($('w2')),n2=+$('m2').value,all=n+p,er='';
+  var okLong=m==='s'||$('ext').checked||(m==='p'&&all>=3&&n2>=3);
+  if(!w)er='월 통상임금을 넣어 주세요.';
+  else if(m==='p'&&!w2)er='배우자 월 통상임금을 넣어 주세요.';
+  else if(all>18||n2>18)er='육아휴직은 아이 한 명당 최대 18개월이에요. 이번 기간과 이미 쓴 기간을 줄여 주세요.';
+  else if(all>12&&!okLong)er='12개월을 넘기려면 부모가 각각 3개월 이상 쓰거나, 한부모이거나, 중증 장애아동의 부모여야 해요. 해당되면 위 칸에 체크해 주세요.';
+  else if(m==='p'&&n2>12&&!okLong)er='배우자가 12개월을 넘기려면 부모가 각각 3개월 이상 써야 해요.';
+  $('err').hidden=!er;$('err').textContent=er;
+  if(er){stale();$('err').scrollIntoView({block:'center'});return}
+  var c=m==='p'?Math.min(all,n2,6):0,a=run(w,n,p,m,c),b=m==='p'?run(w2,n2,0,m,c):null,t=a.total+(b?b.total:0);
+  $('rl').textContent=b?'두 사람 합계 예상 급여':'이번 휴직 '+n+'개월 예상 급여';
+  $('rt').textContent=won(t);
+  $('rs').textContent=b?'나 '+won(a.total)+' + 배우자 '+won(b.total)+' · 특례는 '+c+'개월째까지 적용':'한 달 평균 약 '+won(Math.round(a.total/n))+' · 세금을 떼지 않는 비과세 급여예요.';
+  var ws=[];
+  if(m==='p'&&p>0)ws.push('이미 쓴 '+p+'개월은 합계에 없어요. 그 기간에 6+6 차액이 생기면 따로 받을 수 있으니 고용센터에 확인하세요.');
+  if(w<MAN*70||(b&&w2<MAN*70))ws.push('통상임금이 70만 원보다 적어서 하한 70만 원으로 계산했어요. 금액을 원 단위로 넣었는지 확인해 주세요.');
+  $('warn').hidden=!ws.length;$('warn').textContent=ws.join(' ');
+  $('tabs').innerHTML=table(b?'나':'달마다 받는 금액',a)+(b?'<div style="height:20px"></div>'+table('배우자',b):'');
+  text='[2027 육아휴직 급여 예상]\n'+$('rl').textContent+': '+won(t)+'\n'+$('rs').textContent+'\n※ 2026.12.30 확인 기준 참고용 예상치 (생활한입 계산기)';
+  $('copy').textContent='결과 복사';$('out').hidden=false;$('out').scrollIntoView({behavior:'smooth',block:'start'});
+});
+$('copy').onclick=function(){
+  var b=this,ok=function(){b.textContent='복사했어요'},no=function(){
+    var t=document.createElement('textarea');t.value=text;document.body.appendChild(t);t.select();
+    var r=false;try{r=document.execCommand('copy')}catch(e){}t.remove();b.textContent=r?'복사했어요':'복사가 안 돼요. 길게 눌러 복사해 주세요'};
+  if(navigator.clipboard)navigator.clipboard.writeText(text).then(ok,no);else no();
+};
+sync();
+})();
+</script>
+</body>
+</html>
