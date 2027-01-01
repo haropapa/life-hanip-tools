@@ -400,7 +400,10 @@
    예시 (실제 링크를 받으면 주석을 풀고 url을 채우세요):
    { emoji: "🔥", title: "타이거라이프 현관 방풍커튼", desc: "출입이 편한 자동자석 사이드형", url: "https://link.coupang.com/a/발급받은코드" },
 */
-var COUPANG_ITEMS = [];
+var COUPANG_ITEMS = [
+  { emoji: "❄️", title: "차량용 성에제거기", desc: "엑스핏 스텐스틸 스크래퍼 · 6,790원", url: "https://link.coupang.com/a/jXBGfmRMHI" },
+  { emoji: "🚪", title: "실리콘 문풍지 테이프", desc: "외풍차단 45mm×5m · 3,000원", url: "https://link.coupang.com/a/jXBI8jxiJo" }
+];
 
 /* =====================================================================
    2) 다른 프로젝트 (기본 숨김)
@@ -426,7 +429,7 @@ var OTHER_PROJECTS = [
     a.className = 'cp-card';
     a.href = o.url;
     a.target = '_blank';
-    a.rel = 'noopener noreferrer sponsored';
+    a.rel = 'noopener noreferrer nofollow sponsored';
 
     var top = document.createElement('span');
     top.className = 'cp-top';
