@@ -145,6 +145,8 @@
     display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
   }
   .cp-go{font-size:11px; font-weight:800; color:var(--amber); line-height:1.3; margin-top:auto;}
+  /* 카드가 홀수 개일 때 마지막 카드는 한 줄을 꽉 채워 2열 그리드의 빈칸을 없앰 */
+  .cp-card:last-child:nth-child(odd){grid-column:1 / -1;}
 
   /* ---------- 2순위: calculator 2-col compact grid ---------- */
   .chips{display:flex; gap:5px; margin-bottom:8px;}
@@ -401,6 +403,7 @@
    { emoji: "🔥", title: "타이거라이프 현관 방풍커튼", desc: "출입이 편한 자동자석 사이드형", url: "https://link.coupang.com/a/발급받은코드" },
 */
 var COUPANG_ITEMS = [
+  { emoji: "🏠", title: "현관용 방풍커튼", desc: "사이드형 출입 · 90×210cm · 22,900원 (변동 가능)", url: "https://link.coupang.com/a/jR58YmrE16" },
   { emoji: "❄️", title: "차량용 성에제거기", desc: "엑스핏 스텐스틸 스크래퍼 · 6,790원", url: "https://link.coupang.com/a/jXBGfmRMHI" },
   { emoji: "🚪", title: "실리콘 문풍지 테이프", desc: "외풍차단 45mm×5m · 3,000원", url: "https://link.coupang.com/a/jXBI8jxiJo" }
 ];
